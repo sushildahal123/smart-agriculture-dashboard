@@ -2,294 +2,245 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SmartFarm</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0f1e">
+<meta name="theme-color" content="#fffdf8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="SmartFarm">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0f1e;
-  --bg2:#0d1526;
-  --surface:#111827;
-  --surface2:#1a2236;
-  --surface3:#1f2a40;
-  --border:rgba(99,179,237,0.08);
-  --border2:rgba(99,179,237,0.16);
-  --text:#f0f4ff;
-  --muted:#8896b3;
-  --muted2:#3d4f6e;
-  --green:#10d9a0;
-  --green-light:#5eead4;
-  --green-dim:#0d9e75;
-  --green-bg:rgba(16,217,160,0.08);
-  --amber:#f5a623;
-  --amber-bg:rgba(245,166,35,0.08);
-  --red:#ff6b6b;
-  --red-dim:#cc4444;
-  --red-bg:rgba(255,107,107,0.08);
-  --blue:#60a5fa;
-  --blue-bg:rgba(96,165,250,0.08);
-  --purple:#a78bfa;
-  --purple-bg:rgba(167,139,250,0.08);
-  --accent:#10d9a0;
-  --font:'Inter',sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --r:14px;--r-sm:10px;--r-xs:7px;
+  --bg:#f4f1ea;--surface:#fffdf8;--surface2:#f3efe5;--surface3:#e9e3d5;
+  --border:#e4ddcd;--border2:#d5cbb6;
+  --text:#2a2721;--muted:#6e675a;--muted2:#9a917f;
+  --green:#4a7c3f;--green-dark:#3a6331;--green-bg:#e7efdd;
+  --amber:#a8761a;--amber-bg:#f6ecd4;
+  --red:#b5523b;--red-bg:#f7e4dd;
+  --blue:#3d6f8e;--blue-bg:#e2ebf1;
+  --purple:#76598a;--purple-bg:#eee6f2;
+  --font:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --r:10px;--r-sm:8px;--r-xs:6px;
 }
 html{height:-webkit-fill-available;}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;min-height:-webkit-fill-available;-webkit-text-size-adjust:100%;-webkit-overflow-scrolling:touch;overscroll-behavior:none;background-image:radial-gradient(ellipse at 20% 0%,rgba(16,217,160,0.04) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(96,165,250,0.04) 0%,transparent 60%);}
+body{font-family:var(--font);font-size:15px;line-height:1.45;background:var(--bg);color:var(--text);min-height:100vh;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+button:disabled{opacity:.45;cursor:not-allowed !important;}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
 
-/* ── HEADER ── */
-header{background:rgba(11,16,30,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);height:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
-.header-left{display:flex;align-items:center;gap:12px;}
-.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--green),var(--blue));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#0a0f1e;font-size:17px;font-weight:800;box-shadow:0 0 20px rgba(16,217,160,0.3);}
-.site-title{font-size:16px;font-weight:700;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--green-light),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.site-sub{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.05em;}
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));height:calc(62px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:10px;}
+.header-left{display:flex;align-items:center;gap:10px;min-width:0;}
+.logo-mark{width:34px;height:34px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;flex-shrink:0;}
+.site-title{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-0.01em;color:var(--text);}
 .header-right{display:flex;align-items:center;gap:8px;}
+.pill{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface2);color:var(--muted);white-space:nowrap;}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--muted2);flex-shrink:0;}
+.pill.ok{color:var(--green-dark);background:var(--green-bg);border-color:transparent;}
+.pill.ok .dot{background:var(--green);}
+.pill.wait .dot{background:var(--amber);animation:blink 1.2s infinite;}
+.pill.bad{color:var(--red);background:var(--red-bg);border-color:transparent;}
+.pill.bad .dot{background:var(--red);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.menu-btn{width:38px;height:38px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;flex-shrink:0;}
+.menu-btn:hover{background:var(--surface2);color:var(--text);}
 
-/* ── PILLS ── */
-.conn-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:500;font-family:var(--mono);border:1px solid var(--border2);background:var(--surface2);transition:all .25s;}
-.conn-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted2);transition:all .3s;}
-.conn-pill.connected{border-color:rgba(16,217,160,0.35);background:rgba(16,217,160,0.07);color:var(--green-light);}
-.conn-pill.connected .dot{background:var(--green);box-shadow:0 0 8px var(--green);}
-.conn-pill.connecting .dot{background:var(--amber);animation:blink 1s infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+/* LAYOUT */
+.main{max-width:1100px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));}
+.sec-label{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--text);margin:8px 0 12px;}
 
-.device-pill{display:none;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:500;font-family:var(--mono);border:1px solid var(--border2);background:var(--surface2);transition:all .25s;}
-.device-pill.visible{display:flex;}
-.device-pill.online{border-color:rgba(16,217,160,0.35);color:var(--green-light);}
-.device-pill.online .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
-.device-pill.offline{border-color:rgba(255,107,107,0.35);color:var(--red);}
-.device-pill.offline .dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 1.5s infinite;}
-.device-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--muted2);}
+/* NOTICES */
+.notice{display:none;align-items:center;gap:12px;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.5;border:1px solid var(--border);background:var(--surface);}
+.notice.show{display:flex;}
+.notice strong{color:var(--text);font-weight:600;}
+.notice .notice-icon{font-size:22px;flex-shrink:0;}
+.notice .notice-text{flex:1;}
+.notice.info .notice-icon{color:var(--blue);}
+.notice.bad{background:var(--red-bg);border-color:transparent;}
+.notice.bad .notice-icon{color:var(--red);}
+.notice-btn{padding:8px 14px;border-radius:var(--r-xs);border:none;background:var(--green);color:#fff;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.notice-btn:hover{background:var(--green-dark);}
 
-button,.menu-btn,.close-btn,.pump-toggle,.connect-btn,.logout-btn,.pir-history-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
-.menu-btn{width:40px;height:40px;border-radius:var(--r-xs);border:1px solid var(--border2);background:var(--surface2);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;transition:all .15s;}
-.menu-btn:hover{background:var(--surface3);color:var(--text);border-color:var(--border2);}
+/* ALERT */
+.alert-banner{border-radius:var(--r);padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;margin-bottom:22px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:15px;font-weight:500;transition:background .3s,color .3s;}
+.alert-banner.motion{background:var(--red-bg);border-color:transparent;color:var(--red);font-weight:600;}
+.alert-banner.clear{color:var(--green-dark);}
+.alert-banner > i{font-size:21px;}
+.alert-msg{flex:1;}
+.alert-time{font-size:13px;color:var(--muted);}
+.icon-btn{width:36px;height:36px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;}
+.icon-btn:hover{background:var(--surface2);}
+.icon-btn[aria-pressed="true"]{color:var(--amber);background:var(--amber-bg);border-color:transparent;}
 
-/* ── LAYOUT ── */
-.main{max-width:1100px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:none;}
-.main.visible{display:block;}
-
-/* ── LOGGED OUT ── */
-.loggedout-screen{max-width:480px;margin:0 auto;padding:80px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;}
-.loggedout-glow{width:90px;height:90px;border-radius:24px;background:linear-gradient(135deg,rgba(16,217,160,0.15),rgba(96,165,250,0.15));border:1px solid rgba(16,217,160,0.2);display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--green-light);margin-bottom:8px;box-shadow:0 0 40px rgba(16,217,160,0.1);}
-.loggedout-title{font-size:26px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#fff,var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.loggedout-sub{font-size:13px;color:var(--muted);line-height:1.7;max-width:300px;}
-.loggedout-btn{margin-top:10px;padding:13px 32px;border-radius:var(--r-sm);font-size:14px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,var(--green),var(--blue));color:#0a0f1e;display:flex;align-items:center;gap:8px;transition:opacity .15s;box-shadow:0 4px 24px rgba(16,217,160,0.25);}
-.loggedout-btn:hover{opacity:.88;}
-
-/* ── SECTION LABEL ── */
-.sec-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
-.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
-
-/* ── ALERT ── */
-.alert-banner{border-radius:var(--r-sm);padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:20px;border:1px solid transparent;transition:all .3s;font-size:14px;font-weight:500;}
-.alert-banner.motion{background:rgba(255,107,107,0.07);border-color:rgba(255,107,107,0.3);color:var(--red);}
-.alert-banner.clear{background:var(--surface2);border-color:var(--border);color:var(--muted);}
-.alert-banner i{font-size:22px;}
-.alert-banner .alert-msg{flex:1;}
-.alert-banner .alert-time{font-family:var(--mono);font-size:11px;opacity:.65;}
-
-/* ── OFFLINE NOTICE ── */
-.esp-offline-notice{display:none;align-items:center;gap:14px;background:rgba(255,107,107,0.05);border:1px solid rgba(255,107,107,0.25);border-radius:var(--r-sm);padding:14px 18px;margin-bottom:16px;font-size:13px;color:var(--muted);line-height:1.6;}
-.esp-offline-notice.show{display:flex;}
-.esp-offline-notice .notice-icon{font-size:22px;color:var(--red);flex-shrink:0;}
-.esp-offline-notice strong{color:var(--text);font-weight:600;}
-.esp-offline-notice .notice-time{font-family:var(--mono);font-size:11px;color:var(--muted2);white-space:nowrap;margin-left:auto;}
-
-/* ── SENSOR GRID ── */
-.sensor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+/* SENSOR CARDS */
+.sensor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
 @media(max-width:850px){.sensor-grid{grid-template-columns:repeat(2,1fr);}}
-
-.s-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s,box-shadow .2s;min-width:0;}
-.s-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
-.s-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--card-accent,rgba(16,217,160,0.4)),transparent);opacity:.6;}
-.s-card.soil{--card-accent:rgba(16,217,160,0.5);border-color:rgba(16,217,160,0.12);}
-.s-card.temp{--card-accent:rgba(245,166,35,0.5);border-color:rgba(245,166,35,0.12);}
-.s-card.hum{--card-accent:rgba(96,165,250,0.5);border-color:rgba(96,165,250,0.12);}
-.s-card.pir{--card-accent:rgba(167,139,250,0.5);border-color:rgba(167,139,250,0.12);}
-.s-card.pir.motion-active{--card-accent:rgba(255,107,107,0.6);border-color:rgba(255,107,107,0.2);}
-
-.card-header{display:flex;align-items:center;gap:8px;margin-bottom:16px;min-width:0;}
-.card-icon-wrap{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
-.card-icon-wrap.green{background:rgba(16,217,160,0.12);color:var(--green-light);}
-.card-icon-wrap.amber{background:rgba(245,166,35,0.12);color:var(--amber);}
-.card-icon-wrap.blue{background:rgba(96,165,250,0.12);color:var(--blue);}
-.card-icon-wrap.purple{background:rgba(167,139,250,0.12);color:var(--purple);}
-.card-icon-wrap.red{background:rgba(255,107,107,0.12);color:var(--red);}
-.card-title-col{flex:1;min-width:0;padding:0 2px;}
-.card-title{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.card-badge{font-size:10px;font-family:var(--mono);font-weight:500;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);white-space:nowrap;flex-shrink:0;}
-.card-badge.good{background:rgba(16,217,160,0.1);color:var(--green-light);border-color:rgba(16,217,160,0.25);}
-.card-badge.warn{background:rgba(245,166,35,0.1);color:var(--amber);border-color:rgba(245,166,35,0.25);}
-.card-badge.bad{background:rgba(255,107,107,0.1);color:var(--red);border-color:rgba(255,107,107,0.25);}
-
-/* ── GAUGE ── */
+.s-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;min-width:0;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(60,45,20,0.04);}
+.s-card.pir.motion-active{border-color:var(--red);}
+.s-card.from-db .card-value{opacity:.55;}
+.card-header{display:flex;align-items:center;gap:9px;margin-bottom:14px;min-width:0;}
+.card-icon-wrap{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.card-icon-wrap.green{background:var(--green-bg);color:var(--green);}
+.card-icon-wrap.amber{background:var(--amber-bg);color:var(--amber);}
+.card-icon-wrap.blue{background:var(--blue-bg);color:var(--blue);}
+.card-icon-wrap.purple{background:var(--purple-bg);color:var(--purple);}
+.card-icon-wrap.red{background:var(--red-bg);color:var(--red);}
+.card-title{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface2);color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.badge.good{background:var(--green-bg);color:var(--green-dark);}
+.badge.warn{background:var(--amber-bg);color:var(--amber);}
+.badge.bad{background:var(--red-bg);color:var(--red);}
+.card-value{transition:opacity .3s;}
 .gauge-container{display:flex;flex-direction:column;align-items:center;}
-.gauge-svg{width:100%;max-width:160px;}
-.gauge-val{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:6px;text-align:center;}
-.gauge-status{font-size:10px;color:var(--muted);font-family:var(--mono);text-align:center;margin-top:5px;letter-spacing:.05em;text-transform:uppercase;}
-.sensor-recorded-at{font-size:9px;color:var(--muted2);font-family:var(--mono);text-align:center;margin-top:7px;}
+.gauge-svg{width:100%;max-width:150px;display:block;}
+.gauge-val{font-family:var(--serif);font-size:clamp(30px,4vw,40px);font-weight:600;line-height:1;margin-top:4px;text-align:center;}
+.gauge-status{font-size:13px;color:var(--muted);text-align:center;margin-top:4px;}
+.big-val{font-family:var(--serif);font-size:clamp(36px,4.5vw,50px);font-weight:600;line-height:1;padding-top:6px;transition:color .3s;}
+.big-unit{font-family:var(--font);font-size:clamp(16px,2vw,20px);font-weight:400;color:var(--muted);margin-left:3px;}
+.age{font-size:12px;color:var(--muted2);margin-top:auto;padding-top:12px;line-height:1.4;}
+.pir-state{display:flex;align-items:center;gap:9px;margin-bottom:6px;}
+.pir-dot{width:11px;height:11px;border-radius:50%;background:var(--muted2);transition:background .3s;flex-shrink:0;}
+.pir-dot.active{background:var(--red);}
+.pir-dot.ok{background:var(--green);}
+.pir-text{font-family:var(--serif);font-size:clamp(18px,2.2vw,22px);font-weight:600;}
+.pir-last-row{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45;}
+.pir-history-btn{width:100%;margin-top:auto;padding:8px 11px;border-radius:var(--r-xs);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.pir-history-btn:hover{background:var(--surface2);}
+.pir-history-btn i{font-size:16px;color:var(--purple);}
+.pir-history-btn .btn-label{flex:1;text-align:left;}
+.ev-count{font-size:12px;font-weight:600;background:var(--purple-bg);color:var(--purple);padding:1px 8px;border-radius:999px;}
 
-/* ── METRIC ── */
-.metric-body{display:flex;flex-direction:column;align-items:flex-start;padding-top:4px;}
-.big-val{font-size:clamp(34px,4.5vw,52px);font-weight:800;line-height:1;letter-spacing:-.04em;transition:color .3s;width:100%;}
-.big-unit{font-size:clamp(15px,2vw,20px);font-weight:400;color:var(--muted);margin-left:2px;vertical-align:middle;}
-.big-sublabel{font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:8px;letter-spacing:.05em;text-transform:uppercase;}
-
-/* ── PIR CARD ── */
-.pir-state{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-.pir-dot{width:12px;height:12px;border-radius:50%;background:var(--muted2);transition:all .3s;flex-shrink:0;}
-.pir-dot.active{background:var(--red);box-shadow:0 0 12px var(--red);}
-.pir-text{font-size:clamp(17px,2.2vw,22px);font-weight:700;}
-.pir-last-row{font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:12px;}
-.pir-history-btn{width:100%;padding:9px 12px;border-radius:var(--r-xs);border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s;}
-.pir-history-btn:hover{background:var(--surface3);border-color:rgba(167,139,250,0.3);}
-.pir-history-btn i{font-size:15px;color:var(--purple);flex-shrink:0;}
-.pir-history-btn .btn-label{flex:1;}
-.pir-history-btn .ev-count{font-size:11px;font-family:var(--mono);background:rgba(167,139,250,0.12);color:var(--purple);padding:2px 8px;border-radius:999px;border:1px solid rgba(167,139,250,0.25);}
-
-/* ── CHARTS ── */
-.charts-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;}
+/* HISTORY */
+.history-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.history-filter label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;}
+.history-filter label i{font-size:17px;color:var(--green);}
+select{max-width:100%;padding:8px 10px;border-radius:var(--r-xs);border:1px solid var(--border2);background:var(--surface);color:var(--text);font:14px var(--font);outline:none;}
+select:focus{border-color:var(--green);}
+.small-btn{padding:8px 12px;border-radius:var(--r-xs);border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.small-btn:hover:not(:disabled){background:var(--surface2);}
+#history-status{font-size:13px;color:var(--muted2);margin-left:auto;}
+@media(max-width:600px){.history-filter label,.history-filter select{width:100%;}#history-status{margin-left:0;width:100%;}}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px;}
 @media(max-width:850px){.charts-grid{grid-template-columns:1fr;}}
-.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;overflow:hidden;}
-.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
-.chart-title{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px;}
-.chart-title .ct-dot{width:7px;height:7px;border-radius:50%;}
-.chart-live{font-size:10px;font-family:var(--mono);color:var(--muted2);}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;overflow:hidden;box-shadow:0 1px 2px rgba(60,45,20,0.04);}
+.chart-header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.chart-title{font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:7px;}
+.ct-dot{width:9px;height:9px;border-radius:2px;}
+.chart-last{font-size:13px;color:var(--muted);}
+.chart-note{font-size:12px;color:var(--muted2);margin:-4px 0 10px;}
+.chart-box{position:relative;height:240px;width:100%;}
+.chart-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px;border-top:1px solid var(--border);padding-top:10px;}
+.chart-stat{text-align:center;}
+.chart-stat + .chart-stat{border-left:1px solid var(--border);}
+.chart-stat span{display:block;font-size:12px;color:var(--muted2);}
+.chart-stat b{font-size:16px;font-weight:600;}
 
-.history-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;margin:-2px 0 14px;}
-.history-filter label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;}
-.history-filter label i{font-size:16px;color:var(--green-light);}
-.history-filter select{min-width:180px;max-width:100%;padding:9px 32px 9px 11px;border-radius:8px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:12px var(--mono);outline:none;}
-.history-filter select:focus{border-color:var(--green);}
-.history-filter #history-status{font-size:11px;color:var(--muted2);font-family:var(--mono);margin-left:auto;}
-@media(max-width:520px){.history-filter{align-items:stretch;}.history-filter label{width:100%;}.history-filter select{width:100%;}.history-filter #history-status{margin-left:0;width:100%;}}
+/* PUMP */
+.pump-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:20px;box-shadow:0 1px 2px rgba(60,45,20,0.04);}
+.pump-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.pump-icon{width:50px;height:50px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:25px;color:var(--muted);transition:background .3s,color .3s;flex-shrink:0;}
+.pump-icon.on{background:var(--blue-bg);color:var(--blue);}
+.pump-info{flex:1;min-width:150px;}
+.pump-name{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px;}
+.pump-desc{font-size:13px;color:var(--muted);}
+.pump-status-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.seg{display:flex;border:1px solid var(--border2);border-radius:var(--r-sm);overflow:hidden;background:var(--surface2);}
+.seg button{padding:9px 16px;border:none;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;}
+.seg button+button{border-left:1px solid var(--border2);}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--green-dark);box-shadow:inset 0 -2px 0 var(--green);}
+.pump-toggle{padding:10px 20px;border-radius:var(--r-sm);font-size:15px;font-weight:600;cursor:pointer;border:1px solid var(--green);background:var(--surface);color:var(--green-dark);display:flex;align-items:center;gap:8px;min-width:140px;justify-content:center;}
+.pump-toggle:hover:not(:disabled){background:var(--green-bg);}
+.pump-toggle.on{background:var(--green);border-color:var(--green);color:#fff;}
+.pump-toggle.on:hover:not(:disabled){background:var(--green-dark);}
+.pump-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+.thresholds{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);}
+.thresholds label{display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.thresholds input[type=number]{width:64px;padding:6px 8px;}
+.pump-feedback{flex:1;min-width:200px;font-size:13px;color:var(--muted);text-align:right;}
+.pump-feedback.good{color:var(--green-dark);}
+.pump-feedback.warn{color:var(--amber);}
+.pump-feedback.bad{color:var(--red);}
 
-/* ── PUMP ── */
-.pump-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin-bottom:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden;}
-.pump-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(16,217,160,0.3),transparent);}
-.pump-icon{width:54px;height:54px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--muted);transition:all .3s;flex-shrink:0;}
-.pump-icon.on{background:rgba(16,217,160,0.1);border-color:rgba(16,217,160,0.3);color:var(--green-light);box-shadow:0 0 20px rgba(16,217,160,0.15);}
-.pump-info{flex:1;min-width:130px;}
-.pump-name{font-size:15px;font-weight:700;margin-bottom:4px;}
-.pump-desc{font-size:11px;color:var(--muted);font-family:var(--mono);}
-.pump-status-row{display:flex;align-items:center;gap:8px;margin-top:8px;}
-.pump-state-badge{font-size:12px;font-family:var(--mono);font-weight:500;padding:4px 12px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);transition:all .3s;}
-.pump-state-badge.on{background:rgba(16,217,160,0.1);color:var(--green-light);border-color:rgba(16,217,160,0.3);}
-.pump-toggle{padding:11px 24px;border-radius:var(--r-sm);font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);color:var(--text);transition:all .2s;display:flex;align-items:center;gap:8px;}
-.pump-toggle:hover{background:var(--surface3);}
-.pump-toggle.on{background:linear-gradient(135deg,var(--green-dim),var(--green));border-color:transparent;color:#0a0f1e;box-shadow:0 4px 20px rgba(16,217,160,0.25);}
-.auto-note{font-size:11px;color:var(--muted);font-family:var(--mono);padding-left:14px;border-left:2px solid var(--border2);line-height:1.6;}
+/* INPUTS */
+input[type=text],input[type=number],input[type=password]{width:100%;padding:10px 12px;border-radius:var(--r-xs);border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:15px;font-family:var(--font);outline:none;}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-bg);}
 
-/* ── PIR MODAL (redesigned) ── */
-.modal-overlay{position:fixed;inset:0;background:rgba(5,8,18,0.75);backdrop-filter:blur(8px);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(40,32,20,0.35);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;}
 .modal-overlay.open{opacity:1;pointer-events:all;}
-.modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);width:100%;max-width:480px;max-height:82vh;display:flex;flex-direction:column;transform:scale(.95) translateY(12px);transition:transform .22s cubic-bezier(.4,0,.2,1);box-shadow:0 24px 80px rgba(0,0,0,0.6);}
-.modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
-
-.modal-head{padding:18px 20px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
-.modal-head-icon{width:38px;height:38px;border-radius:10px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--purple);flex-shrink:0;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);width:100%;max-width:460px;max-height:82vh;display:flex;flex-direction:column;transform:translateY(8px);transition:transform .2s;box-shadow:0 12px 40px rgba(40,32,20,0.18);}
+.modal-overlay.open .modal-box{transform:none;}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.modal-head-icon{width:34px;height:34px;border-radius:8px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--purple);flex-shrink:0;}
 .modal-head-text{flex:1;}
-.modal-head-title{font-size:15px;font-weight:700;}
-.modal-head-sub{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:1px;}
-.modal-close{width:36px;height:36px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;transition:all .15s;}
-.modal-close:hover{background:var(--surface3);color:var(--text);}
+.modal-head-title{font-family:var(--serif);font-size:19px;font-weight:600;}
+.modal-head-sub{font-size:13px;color:var(--muted);}
+.close-btn{width:34px;height:34px;border-radius:var(--r-xs);background:transparent;border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;}
+.close-btn:hover{background:var(--surface2);color:var(--text);}
+.modal-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 18px;border-bottom:1px solid var(--border);}
+.modal-stat{text-align:center;}
+.modal-stat + .modal-stat{border-left:1px solid var(--border);}
+.modal-stat-label{font-size:12px;color:var(--muted);margin-bottom:2px;}
+.modal-stat-val{font-family:var(--serif);font-size:24px;font-weight:600;}
+.modal-filter-row{display:flex;align-items:center;gap:8px;padding:12px 18px;flex-wrap:wrap;}
+.modal-filter-row select{flex:1;}
+.modal-filter-count{font-size:13px;color:var(--muted2);}
+.modal-list{flex:1;overflow-y:auto;padding:2px 18px 16px;}
+.modal-empty{font-size:14px;color:var(--muted2);text-align:center;padding:32px 0;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.modal-empty i{font-size:30px;opacity:.5;}
+.pir-item{display:flex;align-items:stretch;}
+.pir-item-line{display:flex;flex-direction:column;align-items:center;width:22px;flex-shrink:0;}
+.pir-item-dot{width:8px;height:8px;border-radius:50%;background:var(--purple);margin-top:16px;flex-shrink:0;}
+.pir-item-connector{width:1px;flex:1;background:var(--border2);margin-top:4px;}
+.pir-item-body{flex:1;border-bottom:1px solid var(--border);padding:10px 4px;display:flex;justify-content:space-between;align-items:center;}
+.pir-item-time{font-size:15px;font-weight:600;}
+.pir-item-ago{font-size:13px;color:var(--muted2);}
 
-.modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 20px;border-bottom:1px solid var(--border);}
-.modal-stat{background:var(--surface2);border-radius:var(--r-sm);padding:12px 14px;text-align:center;}
-.modal-stat-label{font-size:9px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
-.modal-stat-val{font-size:22px;font-weight:800;letter-spacing:-.03em;}
-.modal-stat-val.green{color:var(--green-light);}
-.modal-stat-val.purple{color:var(--purple);}
-.modal-stat-val.amber{color:var(--amber);}
-
-.modal-filter-row{display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border);}
-.modal-filter-label{font-size:11px;color:var(--muted);font-family:var(--mono);flex:1;}
-.modal-filter-count{font-size:11px;font-family:var(--mono);color:var(--muted2);}
-
-.modal-list{flex:1;overflow-y:auto;padding:12px 20px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:var(--muted2) transparent;}
-.modal-empty{font-size:13px;color:var(--muted2);font-family:var(--mono);text-align:center;padding:32px 0;display:flex;flex-direction:column;align-items:center;gap:10px;}
-.modal-empty i{font-size:32px;opacity:.3;}
-
-/* PIR list item — timeline style */
-.pir-item{display:flex;align-items:stretch;gap:0;}
-.pir-item-line{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0;}
-.pir-item-dot{width:10px;height:10px;border-radius:50%;background:var(--purple);border:2px solid var(--bg);box-shadow:0 0 6px rgba(167,139,250,0.5);flex-shrink:0;margin-top:14px;}
-.pir-item-connector{width:2px;flex:1;background:linear-gradient(180deg,rgba(167,139,250,0.3),transparent);margin-top:4px;}
-.pir-item-last .pir-item-connector{display:none;}
-.pir-item-body{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:6px;transition:border-color .15s;}
-.pir-item-body:hover{border-color:rgba(167,139,250,0.25);}
-.pir-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
-.pir-item-num{font-size:10px;font-family:var(--mono);color:var(--purple);font-weight:500;}
-.pir-item-ago{font-size:10px;font-family:var(--mono);color:var(--muted2);}
-.pir-item-time{font-size:13px;font-weight:600;color:var(--text);}
-.pir-item-date{font-size:11px;font-family:var(--mono);color:var(--muted);margin-top:2px;}
-
-/* ── SIDE PANELS ── */
-.side-overlay{position:fixed;inset:0;background:rgba(5,8,18,0.7);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .2s;}
+/* SIDE PANELS */
+.side-overlay{position:fixed;inset:0;background:rgba(40,32,20,0.3);z-index:200;display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .2s;}
 .side-overlay.open{opacity:1;pointer-events:all;}
-.side-panel{width:340px;max-width:100vw;height:100%;background:var(--surface);border-left:1px solid var(--border2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1);}
-.side-overlay.open .side-panel{transform:translateX(0);}
-.side-header{padding:max(20px,env(safe-area-inset-top)) 22px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;min-height:calc(60px + env(safe-area-inset-top));}
-.side-header h2{font-size:17px;font-weight:700;}
-.close-btn{width:36px;height:36px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;flex-shrink:0;}
-.side-body{flex:1;overflow-y:auto;padding:22px;}
-.field-group{margin-bottom:16px;}
-.field-label{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:6px;}
-input[type=text],input[type=number],input[type=password]{width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-size:13px;font-family:var(--mono);outline:none;transition:border-color .15s;}
-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(16,217,160,0.08);}
-.connect-btn{width:100%;padding:13px;border-radius:var(--r-sm);font-size:14px;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,var(--green-dim),var(--green));color:#0a0f1e;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s;box-shadow:0 4px 20px rgba(16,217,160,0.2);}
-.connect-btn:hover{opacity:.88;}
-.acct-avatar{width:68px;height:68px;border-radius:18px;background:linear-gradient(135deg,rgba(16,217,160,0.15),rgba(96,165,250,0.15));border:1px solid rgba(16,217,160,0.2);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--green-light);margin:0 auto 18px;box-shadow:0 0 30px rgba(16,217,160,0.08);}
-.acct-username{font-size:20px;font-weight:700;text-align:center;margin-bottom:4px;}
-.acct-host{font-size:11px;color:var(--muted);font-family:var(--mono);text-align:center;margin-bottom:22px;word-break:break-all;}
-.acct-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
-.acct-stat{background:var(--surface2);border-radius:var(--r-sm);padding:14px;text-align:center;border:1px solid var(--border);}
-.acct-stat-val{font-size:20px;font-weight:700;margin-bottom:3px;}
-.acct-stat-lbl{font-size:10px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.07em;}
-.logout-btn{width:100%;padding:13px;border-radius:var(--r-sm);font-size:14px;font-weight:600;cursor:pointer;border:1px solid rgba(255,107,107,0.3);background:rgba(255,107,107,0.06);color:var(--red);display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;}
-.logout-btn:hover{background:rgba(255,107,107,0.12);}
+.side-panel{width:340px;max-width:100vw;height:100%;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s;}
+.side-overlay.open .side-panel{transform:none;}
+.side-header{padding:max(18px,env(safe-area-inset-top)) 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.side-header h2{font-family:var(--serif);font-size:20px;font-weight:600;}
+.side-body{flex:1;overflow-y:auto;padding:20px;}
+.field-group{margin-bottom:14px;}
+.field-label{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.check{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:6px;cursor:pointer;}
+.check input{margin-top:3px;accent-color:var(--green);}
+.connect-btn{width:100%;padding:11px;border-radius:var(--r-sm);font-size:15px;font-weight:600;cursor:pointer;border:none;background:var(--green);color:#fff;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.connect-btn:hover{background:var(--green-dark);}
+.status-line{margin-top:12px;font-size:13px;color:var(--muted);text-align:center;line-height:1.5;}
+.acct-avatar{width:60px;height:60px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--green);margin:0 auto 14px;}
+.acct-username{font-family:var(--serif);font-size:21px;font-weight:600;text-align:center;margin-bottom:2px;}
+.acct-host{font-size:13px;color:var(--muted);text-align:center;margin-bottom:20px;word-break:break-all;}
+.acct-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.acct-stat{background:var(--surface2);border-radius:var(--r-sm);padding:12px;text-align:center;}
+.acct-stat-val{font-size:20px;font-weight:700;}
+.acct-stat-lbl{font-size:12px;color:var(--muted);}
+.logout-btn{width:100%;padding:11px;border-radius:var(--r-sm);font-size:15px;font-weight:600;cursor:pointer;border:1px solid var(--red);background:transparent;color:var(--red);display:flex;align-items:center;justify-content:center;gap:8px;}
+.logout-btn:hover{background:var(--red-bg);}
 
-/* ── FOOTER ── */
-.footer-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px;font-size:11px;font-family:var(--mono);color:var(--muted2);}
-
-/* ── MOBILE ── */
 @media(max-width:600px){
-  .main{padding:12px 12px max(20px,env(safe-area-inset-bottom)) 12px;}
-  .site-sub{display:none;}
-  .sensor-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .main{padding:16px 12px max(24px,env(safe-area-inset-bottom));}
+  #conn-pill{display:none;}
+  .sensor-grid{gap:10px;}
   .s-card{padding:14px 12px;}
-  .card-icon-wrap{width:32px;height:32px;font-size:15px;}
-  .card-title{font-size:9px;}
-  .card-badge{font-size:9px;padding:2px 7px;}
-  .gauge-svg{max-width:130px;}
-  .gauge-val{font-size:clamp(26px,8vw,36px);}
-  .big-val{font-size:clamp(28px,9vw,42px);}
-  .pir-text{font-size:clamp(16px,5vw,22px);}
-  .pump-section{flex-direction:column;align-items:flex-start;gap:12px;padding:16px;}
-  .auto-note{border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:10px;width:100%;}
-  .pump-toggle{width:100%;justify-content:center;}
+  .gauge-svg{max-width:125px;}
+  .pump-row{flex-direction:column;align-items:stretch;}
+  .seg button{flex:1;}
+  .pump-feedback{text-align:left;}
   .side-panel{width:100vw;}
   .modal-overlay{align-items:flex-end;padding:0;}
   .modal-box{border-radius:var(--r) var(--r) 0 0;max-height:88vh;}
-  .modal-stats{grid-template-columns:1fr 1fr 1fr;}
-  .charts-grid{grid-template-columns:1fr;}
-}
-@media(max-width:380px){
-  .sensor-grid{gap:6px;}
-  .s-card{padding:12px 10px;}
-  .modal-stats{grid-template-columns:1fr;}
+  .notice{flex-wrap:wrap;}
 }
 </style>
 </head>
@@ -297,193 +248,194 @@ input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(16,217,160,0.08)
 
 <header>
   <div class="header-left">
-    <div class="logo-mark"><i class="ti ti-plant-2"></i></div>
-    <div>
-      <div class="site-title">SmartFarm</div>
-      <div class="site-sub">ESP32 · MQTT · Supabase</div>
-    </div>
+    <div class="logo-mark" aria-hidden="true"><i class="ti ti-leaf"></i></div>
+    <div class="site-title">SmartFarm</div>
   </div>
   <div class="header-right">
-    <div class="conn-pill" id="conn-pill"><span class="dot"></span><span id="conn-label">Disconnected</span></div>
-    <div class="device-pill" id="device-pill"><span class="dot"></span><span id="device-label">Device</span></div>
-    <div class="menu-btn" onclick="openMenu()"><i class="ti ti-menu-2"></i></div>
+    <span class="pill" id="conn-pill" role="status"><span class="dot"></span><span id="conn-label">MQTT off</span></span>
+    <span class="pill" id="device-pill" role="status"><span class="dot"></span><span id="device-label">ESP32 ?</span></span>
+    <button class="menu-btn" type="button" aria-label="Open connection menu" onclick="openMenu()"><i class="ti ti-menu-2"></i></button>
   </div>
 </header>
 
-<div class="loggedout-screen" id="loggedout-screen">
-  <div class="loggedout-glow"><i class="ti ti-plant-2"></i></div>
-  <div class="loggedout-title">SmartFarm</div>
-  <div class="loggedout-sub">Connect to your HiveMQ broker to monitor your farm live from anywhere in the world.</div>
-  <button class="loggedout-btn" onclick="openMenu()"><i class="ti ti-plug"></i> Connect to MQTT</button>
-</div>
+<main class="main" id="main">
 
-<div class="main" id="main-dashboard">
+  <div class="notice info" id="mqtt-notice">
+    <i class="ti ti-database notice-icon" aria-hidden="true"></i>
+    <span class="notice-text"><strong>Viewing saved data</strong><br>Connect to MQTT for live readings and pump control.</span>
+    <button class="notice-btn" type="button" onclick="openMenu()"><i class="ti ti-plug"></i> Connect</button>
+  </div>
 
-  <div class="alert-banner clear" id="alert-banner">
-    <i class="ti ti-shield-check" id="alert-icon"></i>
-    <span class="alert-msg" id="alert-msg">All clear — no motion detected</span>
+  <div class="notice bad" id="esp-offline-notice">
+    <i class="ti ti-wifi-off notice-icon" aria-hidden="true"></i>
+    <span class="notice-text"><strong>ESP32 is offline</strong><br><span id="offline-detail">Showing the last saved readings.</span></span>
+  </div>
+
+  <div class="notice bad" id="db-notice">
+    <i class="ti ti-database-off notice-icon" aria-hidden="true"></i>
+    <span class="notice-text"><strong>Database unreachable</strong><br><span id="db-detail">Retrying automatically.</span></span>
+  </div>
+
+  <div class="alert-banner" id="alert-banner" role="status" aria-live="polite">
+    <i class="ti ti-help-circle" id="alert-icon" aria-hidden="true"></i>
+    <span class="alert-msg" id="alert-msg">Live motion status unavailable</span>
     <span class="alert-time" id="alert-time"></span>
+    <button class="icon-btn" id="alerts-btn" type="button" onclick="toggleAlerts()" aria-pressed="false" aria-label="Toggle motion notifications" title="Browser notification on motion"><i class="ti ti-bell-off" id="alerts-icon"></i></button>
   </div>
 
-  <div class="esp-offline-notice" id="esp-offline-notice">
-    <i class="ti ti-wifi-off notice-icon"></i>
-    <span><strong>ESP32 is not connected</strong><br>Showing last known readings from database.</span>
-    <span class="notice-time" id="offline-since"></span>
-  </div>
-
-  <div class="sec-label">Live sensors</div>
+  <h2 class="sec-label">Right now</h2>
   <div class="sensor-grid">
 
-    <div class="s-card soil">
+    <div class="s-card soil" id="soil-card">
       <div class="card-header">
-        <div class="card-icon-wrap green"><i class="ti ti-plant"></i></div>
-        <div class="card-title-col"><div class="card-title">Soil Moisture</div></div>
-        <span class="card-badge" id="soil-badge">—</span>
+        <div class="card-icon-wrap green" aria-hidden="true"><i class="ti ti-plant"></i></div>
+        <div class="card-title">Soil Moisture</div>
+        <span class="badge" id="soil-badge">—</span>
       </div>
-      <div class="gauge-container">
-        <svg class="gauge-svg" viewBox="0 0 200 110" style="display:block;">
-          <defs>
-            <linearGradient id="soilGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ff6b6b"/>
-              <stop offset="50%" stop-color="#f5a623"/>
-              <stop offset="100%" stop-color="#10d9a0"/>
-            </linearGradient>
-          </defs>
-          <path d="M20,105 A80,80 0 0,1 180,105" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="16" stroke-linecap="round"/>
-          <path id="soil-arc" d="M20,105 A80,80 0 0,1 180,105" fill="none" stroke="url(#soilGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 251"/>
+      <div class="gauge-container card-value">
+        <svg class="gauge-svg" viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M20,105 A80,80 0 0,1 180,105" fill="none" stroke="#ece6d8" stroke-width="14" stroke-linecap="round"/>
+          <path id="soil-arc" d="M20,105 A80,80 0 0,1 180,105" fill="none" stroke="#4a7c3f" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 252" style="transition:stroke-dasharray .4s,stroke .4s"/>
         </svg>
         <div class="gauge-val" id="soil-val">--%</div>
         <div class="gauge-status" id="soil-status">Waiting for data</div>
-        <div class="sensor-recorded-at" id="soil-recorded-at">Last saved: —</div>
       </div>
+      <div class="age" id="soil-age"></div>
     </div>
 
-    <div class="s-card temp">
+    <div class="s-card temp" id="temp-card">
       <div class="card-header">
-        <div class="card-icon-wrap amber"><i class="ti ti-temperature"></i></div>
-        <div class="card-title-col"><div class="card-title">Temperature</div></div>
-        <span class="card-badge" id="temp-badge">—</span>
+        <div class="card-icon-wrap amber" aria-hidden="true"><i class="ti ti-temperature"></i></div>
+        <div class="card-title">Temperature</div>
+        <span class="badge" id="temp-badge">—</span>
       </div>
-      <div class="metric-body">
-        <div class="big-val" id="temp-val">--<span class="big-unit">°C</span></div>
-        <div class="big-sublabel" id="temp-recorded-at">Last saved: —</div>
-      </div>
+      <div class="big-val card-value" id="temp-val">--<span class="big-unit">°C</span></div>
+      <div class="age" id="temp-age"></div>
     </div>
 
-    <div class="s-card hum">
+    <div class="s-card hum" id="hum-card">
       <div class="card-header">
-        <div class="card-icon-wrap blue"><i class="ti ti-droplet"></i></div>
-        <div class="card-title-col"><div class="card-title">Humidity</div></div>
-        <span class="card-badge" id="hum-badge">—</span>
+        <div class="card-icon-wrap blue" aria-hidden="true"><i class="ti ti-droplet"></i></div>
+        <div class="card-title">Humidity</div>
+        <span class="badge" id="hum-badge">—</span>
       </div>
-      <div class="metric-body">
-        <div class="big-val" id="hum-val">--<span class="big-unit">%</span></div>
-        <div class="big-sublabel" id="hum-recorded-at">Last saved: —</div>
-      </div>
+      <div class="big-val card-value" id="hum-val">--<span class="big-unit">%</span></div>
+      <div class="age" id="hum-age"></div>
     </div>
 
     <div class="s-card pir" id="pir-card">
       <div class="card-header">
-        <div class="card-icon-wrap purple" id="pir-icon-wrap"><i class="ti ti-eye"></i></div>
-        <div class="card-title-col"><div class="card-title">PIR Motion</div></div>
-        <span class="card-badge" id="pir-count-badge">0 events</span>
+        <div class="card-icon-wrap purple" id="pir-icon-wrap" aria-hidden="true"><i class="ti ti-eye"></i></div>
+        <div class="card-title">PIR Motion</div>
+        <span class="badge" id="pir-today-badge">— today</span>
       </div>
       <div class="pir-state">
         <div class="pir-dot" id="pir-dot"></div>
-        <span class="pir-text" id="pir-text">No motion</span>
+        <span class="pir-text" id="pir-text">Status unknown</span>
       </div>
-      <div class="pir-last-row" id="pir-last">Last event: —</div>
-      <button class="pir-history-btn" onclick="openPirModal()">
-        <i class="ti ti-history"></i>
-        <span class="btn-label">View full history</span>
-        <span class="ev-count" id="pir-modal-count">0</span>
+      <div class="pir-last-row" id="pir-last">Last motion: —</div>
+      <button class="pir-history-btn" type="button" onclick="openPirModal()">
+        <i class="ti ti-history" aria-hidden="true"></i>
+        <span class="btn-label">Motion history</span>
+        <span class="ev-count" id="pir-total-count">0</span>
       </button>
     </div>
   </div>
 
-  <div class="sec-label">Sensor history</div>
+  <h2 class="sec-label">History</h2>
   <div class="history-filter">
-    <label for="history-date"><i class="ti ti-calendar-stats"></i> Select day</label>
-    <select id="history-date" onchange="onHistoryDateChange()" aria-label="Select sensor history date">
-      <option value="">Loading available dates…</option>
+    <label for="history-date"><i class="ti ti-calendar-stats" aria-hidden="true"></i> Day</label>
+    <select id="history-date" onchange="onHistoryDateChange()"><option value="">Loading dates…</option></select>
+    <label for="history-bucket">Resolution</label>
+    <select id="history-bucket" onchange="onBucketChange()">
+      <option value="2">2 min</option>
+      <option value="5" selected>5 min</option>
+      <option value="15">15 min</option>
+      <option value="30">30 min</option>
     </select>
-    <span id="history-status" role="status">Loading readings from Supabase…</span>
+    <button class="small-btn" id="csv-btn" type="button" onclick="exportCsv()"><i class="ti ti-download"></i> CSV</button>
+    <span id="history-status" role="status">Loading…</span>
   </div>
   <div class="charts-grid">
     <div class="chart-card">
       <div class="chart-header">
-        <div class="chart-title"><span class="ct-dot" style="background:#10d9a0;box-shadow:0 0 6px #10d9a0;"></span>Soil moisture %</div>
-        <span class="chart-live" id="chart-soil-last">—</span>
+        <div class="chart-title"><span class="ct-dot" style="background:#4a7c3f"></span>Soil moisture %</div>
+        <span class="chart-last" id="last-soil">—</span>
       </div>
-      <div style="position:relative;height:110px;width:100%;"><canvas id="chart-soil"></canvas></div>
+      <div class="chart-note" id="note-soil"></div>
+      <div class="chart-box"><canvas id="chart-soil" aria-label="Soil moisture chart" role="img"></canvas></div>
+      <div class="chart-stats" id="stats-soil"></div>
     </div>
     <div class="chart-card">
       <div class="chart-header">
-        <div class="chart-title"><span class="ct-dot" style="background:#f5a623;box-shadow:0 0 6px #f5a623;"></span>Temperature °C</div>
-        <span class="chart-live" id="chart-temp-last">—</span>
+        <div class="chart-title"><span class="ct-dot" style="background:#c0702b"></span>Temperature °C</div>
+        <span class="chart-last" id="last-temp">—</span>
       </div>
-      <div style="position:relative;height:110px;width:100%;"><canvas id="chart-temp"></canvas></div>
+      <div class="chart-note" id="note-temp"></div>
+      <div class="chart-box"><canvas id="chart-temp" aria-label="Temperature chart" role="img"></canvas></div>
+      <div class="chart-stats" id="stats-temp"></div>
     </div>
     <div class="chart-card">
       <div class="chart-header">
-        <div class="chart-title"><span class="ct-dot" style="background:#60a5fa;box-shadow:0 0 6px #60a5fa;"></span>Humidity %</div>
-        <span class="chart-live" id="chart-hum-last">—</span>
+        <div class="chart-title"><span class="ct-dot" style="background:#3d6f8e"></span>Humidity %</div>
+        <span class="chart-last" id="last-hum">—</span>
       </div>
-      <div style="position:relative;height:110px;width:100%;"><canvas id="chart-hum"></canvas></div>
+      <div class="chart-note" id="note-hum"></div>
+      <div class="chart-box"><canvas id="chart-hum" aria-label="Humidity chart" role="img"></canvas></div>
+      <div class="chart-stats" id="stats-hum"></div>
     </div>
   </div>
 
-  <div class="sec-label">Pump control</div>
+  <h2 class="sec-label">Watering</h2>
   <div class="pump-section">
-    <div class="pump-icon" id="pump-icon"><i class="ti ti-engine"></i></div>
-    <div class="pump-info">
-      <div class="pump-name">Water Pump</div>
-      <div class="pump-desc">Auto: ON below 30% soil · OFF above 60%</div>
-      <div class="pump-status-row"><span class="pump-state-badge" id="pump-badge">OFF</span></div>
+    <div class="pump-row">
+      <div class="pump-icon" id="pump-icon" aria-hidden="true"><i class="ti ti-engine"></i></div>
+      <div class="pump-info">
+        <div class="pump-name">Water Pump</div>
+        <div class="pump-desc" id="pump-desc">Auto: ON below 30% · OFF above 60%</div>
+        <div class="pump-status-row">
+          <span class="badge" id="pump-badge">Unknown</span>
+          <span class="badge" id="mode-badge">Mode unknown</span>
+        </div>
+      </div>
+      <div class="seg" role="group" aria-label="Pump mode">
+        <button type="button" id="mode-auto" aria-pressed="false" onclick="setMode('auto')">Auto</button>
+        <button type="button" id="mode-manual" aria-pressed="false" onclick="setMode('manual')">Manual</button>
+      </div>
+      <button class="pump-toggle" id="pump-btn" type="button" onclick="togglePump()"><i class="ti ti-power" aria-hidden="true"></i> <span id="pump-btn-label">Turn ON</span></button>
     </div>
-    <div class="auto-note">Tap to override pump.<br>Auto mode follows<br>soil moisture threshold.</div>
-    <button class="pump-toggle" id="pump-btn" onclick="togglePump()"><i class="ti ti-power"></i> Turn ON</button>
+    <div class="pump-foot">
+      <div class="thresholds">
+        <label>ON below <input type="number" id="th-on" min="1" max="98" value="30" aria-label="Pump on below percent">%</label>
+        <label>OFF above <input type="number" id="th-off" min="2" max="99" value="60" aria-label="Pump off above percent">%</label>
+        <button type="button" class="small-btn" id="th-save" onclick="saveThresholds()"><i class="ti ti-device-floppy"></i> Save to ESP32</button>
+      </div>
+      <div class="pump-feedback" id="pump-feedback" role="status">Connect to MQTT to control the pump.</div>
+    </div>
   </div>
 
-  <div class="footer-bar">
-    <span id="last-update">No data received yet</span>
-    <span id="uptime-label"></span>
-  </div>
-</div>
+</main>
 
 <!-- PIR MODAL -->
-<div class="modal-overlay" id="pir-modal" onclick="handleModalClick(event)">
-  <div class="modal-box">
+<div class="modal-overlay" id="pir-modal" onclick="if(event.target===this)closePirModal()">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="pir-modal-title">
     <div class="modal-head">
-      <div class="modal-head-icon"><i class="ti ti-eye"></i></div>
+      <div class="modal-head-icon" aria-hidden="true"><i class="ti ti-eye"></i></div>
       <div class="modal-head-text">
-        <div class="modal-head-title">Motion history</div>
-        <div class="modal-head-sub" id="modal-head-sub">Loading from database…</div>
+        <div class="modal-head-title" id="pir-modal-title">Motion history</div>
+        <div class="modal-head-sub" id="modal-head-sub">Stored in Supabase</div>
       </div>
-      <div class="modal-close" onclick="closePirModal()"><i class="ti ti-x"></i></div>
+      <button class="close-btn" type="button" aria-label="Close" onclick="closePirModal()"><i class="ti ti-x"></i></button>
     </div>
     <div class="modal-stats">
-      <div class="modal-stat">
-        <div class="modal-stat-label">Total events</div>
-        <div class="modal-stat-val purple" id="modal-total">0</div>
-      </div>
-      <div class="modal-stat">
-        <div class="modal-stat-label">Today</div>
-        <div class="modal-stat-val green" id="modal-today">0</div>
-      </div>
-      <div class="modal-stat">
-        <div class="modal-stat-label">This session</div>
-        <div class="modal-stat-val amber" id="modal-session">0</div>
-      </div>
+      <div class="modal-stat"><div class="modal-stat-label">Total</div><div class="modal-stat-val" style="color:var(--purple)" id="modal-total">0</div></div>
+      <div class="modal-stat"><div class="modal-stat-label">Today</div><div class="modal-stat-val" style="color:var(--green-light)" id="modal-today">0</div></div>
+      <div class="modal-stat"><div class="modal-stat-label">Seen live</div><div class="modal-stat-val" style="color:var(--amber)" id="modal-session">0</div></div>
     </div>
-    <div class="modal-filter-row" style="flex-wrap:wrap;">
-      <label class="modal-filter-label" for="pir-history-date"><i class="ti ti-calendar-stats" style="font-size:12px;margin-right:4px;"></i>Select PIR event date</label>
-      <select id="pir-history-date" onchange="onPirHistoryDateChange()" aria-label="Select PIR history date" style="max-width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font:12px var(--mono);">
-        <option value="">Loading available dates…</option>
-      </select>
+    <div class="modal-filter-row">
+      <select id="pir-history-date" onchange="loadPirDay(this.value)" aria-label="Select PIR history date"><option value="">Loading dates…</option></select>
       <span class="modal-filter-count" id="modal-filter-count"></span>
     </div>
-    <div id="pir-history-status" style="padding:0 20px 8px;font-size:11px;color:var(--muted2);font-family:var(--mono);">Loading PIR events from Supabase…</div>
     <div class="modal-list" id="modal-list">
       <div class="modal-empty"><i class="ti ti-eye-off"></i>No motion events recorded yet</div>
     </div>
@@ -491,498 +443,885 @@ input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(16,217,160,0.08)
 </div>
 
 <!-- LOGIN PANEL -->
-<div class="side-overlay" id="login-overlay" onclick="handleLoginOverlayClick(event)">
-  <div class="side-panel">
+<div class="side-overlay" id="login-overlay" onclick="if(event.target===this)closeLogin()">
+  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="login-title">
     <div class="side-header">
-      <h2>Connect to MQTT</h2>
-      <div class="close-btn" onclick="closeLogin()"><i class="ti ti-x"></i></div>
+      <h2 id="login-title">Connect to MQTT</h2>
+      <button class="close-btn" type="button" aria-label="Close" onclick="closeLogin()"><i class="ti ti-x"></i></button>
     </div>
-    <div class="side-body">
+    <form class="side-body" onsubmit="event.preventDefault();doConnect();">
       <div class="field-group">
-        <div class="field-label"><i class="ti ti-server" style="font-size:13px;"></i> HiveMQ host</div>
-        <input type="text" id="cfg-host" value="39d75f9fc43d497a9f30f8049a65f429.s1.eu.hivemq.cloud">
+        <label class="field-label" for="cfg-host"><i class="ti ti-server"></i> HiveMQ host</label>
+        <input type="text" id="cfg-host" autocomplete="off" spellcheck="false">
       </div>
       <div class="field-group">
-        <div class="field-label"><i class="ti ti-plug" style="font-size:13px;"></i> Port (WebSocket TLS)</div>
-        <input type="number" id="cfg-port" value="8884">
+        <label class="field-label" for="cfg-port"><i class="ti ti-plug"></i> Port (WebSocket TLS)</label>
+        <input type="number" id="cfg-port">
       </div>
       <div class="field-group">
-        <div class="field-label"><i class="ti ti-user" style="font-size:13px;"></i> Username</div>
-        <input type="text" id="cfg-user" placeholder="yourUsername" autocomplete="off">
+        <label class="field-label" for="cfg-user"><i class="ti ti-user"></i> Username</label>
+        <input type="text" id="cfg-user" autocomplete="username" spellcheck="false">
       </div>
       <div class="field-group">
-        <div class="field-label"><i class="ti ti-lock" style="font-size:13px;"></i> Password</div>
-        <input type="password" id="cfg-pass" placeholder="yourPassword" autocomplete="new-password">
+        <label class="field-label" for="cfg-pass"><i class="ti ti-lock"></i> Password</label>
+        <input type="password" id="cfg-pass" autocomplete="current-password">
       </div>
-      <button class="connect-btn" onclick="doConnect()"><i class="ti ti-plug"></i> Connect</button>
-      <div id="cfg-status" style="margin-top:14px;font-size:12px;font-family:var(--mono);color:var(--muted);text-align:center;"></div>
-    </div>
+      <label class="check"><input type="checkbox" id="cfg-remember"> Stay connected after reloading this tab (credentials kept only in this tab until it closes)</label>
+      <button class="connect-btn" type="submit"><i class="ti ti-plug"></i> Connect</button>
+      <div class="status-line" id="cfg-status" role="status"></div>
+    </form>
   </div>
 </div>
 
 <!-- ACCOUNT PANEL -->
-<div class="side-overlay" id="acct-overlay" onclick="handleAcctOverlayClick(event)">
-  <div class="side-panel">
+<div class="side-overlay" id="acct-overlay" onclick="if(event.target===this)closeAcct()">
+  <div class="side-panel" role="dialog" aria-modal="true" aria-labelledby="acct-title">
     <div class="side-header">
-      <h2>Account</h2>
-      <div class="close-btn" onclick="closeAcct()"><i class="ti ti-x"></i></div>
+      <h2 id="acct-title">Connection</h2>
+      <button class="close-btn" type="button" aria-label="Close" onclick="closeAcct()"><i class="ti ti-x"></i></button>
     </div>
     <div class="side-body">
-      <div class="acct-avatar"><i class="ti ti-user"></i></div>
+      <div class="acct-avatar" aria-hidden="true"><i class="ti ti-user"></i></div>
       <div class="acct-username" id="acct-username">—</div>
       <div class="acct-host" id="acct-host">—</div>
       <div class="acct-stat-row">
         <div class="acct-stat"><div class="acct-stat-val" id="acct-uptime">—</div><div class="acct-stat-lbl">Session</div></div>
-        <div class="acct-stat"><div class="acct-stat-val" id="acct-events">0</div><div class="acct-stat-lbl">PIR events</div></div>
+        <div class="acct-stat"><div class="acct-stat-val" id="acct-events">0</div><div class="acct-stat-lbl">Motion seen live</div></div>
       </div>
-      <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout"></i> Logout</button>
+      <button class="logout-btn" type="button" onclick="doLogout()"><i class="ti ti-logout"></i> Disconnect</button>
     </div>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.3.4/mqtt.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script>
-// ── SUPABASE ─────────────────────────────────────────────────────────────────
-const SB_URL='https://nwglwsxhieuwszdoihzj.supabase.co';
-const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53Z2x3c3hoaWV1d3N6ZG9paHpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAxODQzODIsImV4cCI6MjEwNTc2MDM4Mn0.p0MinrBw4-hqxArcMuMtq70jbKMM-9iaN1Hwj5k-6LE';
-const SBH={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'};
+'use strict';
 
-async function sbInsertReading(soil,temperature,humidity,pump){
-  try{ await fetch(SB_URL+'/rest/v1/sensor_readings',{method:'POST',headers:SBH,body:JSON.stringify({soil,temperature,humidity,pump})}); }catch(e){}
-}
-async function sbInsertPIR(){
-  try{ await fetch(SB_URL+'/rest/v1/pir_events',{method:'POST',headers:SBH,body:JSON.stringify({detected:true})}); }catch(e){}
-}
-// History charts are date-based. Dates and readings are taken only from Supabase.
-let selectedHistoryDate='';
-let historyDateOptionsLoaded=false;
-let historyLoadInProgress=false;
+// ═════════════════════════════════════════════════════════════════════════════
+// CONFIG
+// ═════════════════════════════════════════════════════════════════════════════
+// The anon key is meant to be public. It is safe ONLY because the SQL setup makes
+// it read-only — the ESP32 writes through secret-checked RPC functions.
+const SB_URL = 'https://nwglwsxhieuwszdoihzj.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53Z2x3c3hoaWV1d3N6ZG9paHpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAxODQzODIsImV4cCI6MjEwNTc2MDM4Mn0.p0MinrBw4-hqxArcMuMtq70jbKMM-9iaN1Hwj5k-6LE';
+const SBH = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
 
-function localDateKey(value){
-  const d=value instanceof Date?value:new Date(value);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const DEFAULT_HOST = '39d75f9fc43d497a9f30f8049a65f429.s1.eu.hivemq.cloud';
+const DEFAULT_PORT = '8884';
+const STORAGE_KEY  = 'smartfarm_v3';
+const ALERTS_KEY   = 'smartfarm_alerts';
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul';
+
+const HEARTBEAT_TIMEOUT_MS = 45000; // ESP32 heartbeat every 20 s → offline after 45 s of silence
+const PUMP_ACK_TIMEOUT_MS  = 6000;  // ESP32 must confirm pump command within 6 s
+const CONNECT_GRACE_MS     = 4000;  // wait for retained status before saying "offline"
+
+const T = {
+  soil: 'esp32/soil', temp: 'esp32/temperature', hum: 'esp32/humidity',
+  pump: 'esp32/pump', motion: 'esp32/motion', status: 'esp32/status',
+  mode: 'esp32/mode', config: 'esp32/config',
+  pumpCtl: 'esp32/pump/control', modeCtl: 'esp32/mode/control', configCtl: 'esp32/config/control'
+};
+
+const SENSORS = {
+  soil: { min: 0,   max: 100, parse: v => parseInt(v, 10) },
+  temp: { min: -40, max: 85,  parse: v => parseFloat(v) },
+  hum:  { min: 0,   max: 100, parse: v => parseFloat(v) }
+};
+
+// ═════════════════════════════════════════════════════════════════════════════
+// STATE
+// ═════════════════════════════════════════════════════════════════════════════
+const state = {
+  client: null, mqttConnected: false, connectedAt: 0, startTime: null, mqttUser: '', mqttHost: '',
+  deviceOnline: false, lastDeviceSeen: 0, lastLiveAt: 0,
+  sensors: { soil: null, temp: null, hum: null },          // {v, at, src:'live'|'db'}
+  retainedSensors: {},                                      // retained values waiting for "ESP32 online"
+  lastSavedAt: null,
+  pump: null, pumpPending: null, pumpAckTimer: null,
+  mode: null, config: { on: 30, off: 60 },
+  motion: false, motionKnown: false, lastMotionAt: null, sessionPIR: 0,
+  pir: { total: 0, today: 0, selectedDate: '' },
+  history: { date: '', bucket: 5 },
+  feedback: null,                                           // {msg, cls, until}
+  dbOk: true, alerts: false
+};
+
+const $ = id => document.getElementById(id);
+
+// ═════════════════════════════════════════════════════════════════════════════
+// HELPERS
+// ═════════════════════════════════════════════════════════════════════════════
+const pad = n => String(n).padStart(2, '0');
+const fmtTime  = d => new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const fmtTimeS = d => new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const fmtFull  = d => new Date(d).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+function fmtDay(key){ const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }); }
+function fmtUptime(s){ return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60); }
+function ago(t){
+  const s = Math.max(0, Math.floor((Date.now() - new Date(t).getTime()) / 1000));
+  if (s < 5) return 'just now';
+  if (s < 60) return s + 's ago';
+  if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+  return Math.floor(s / 86400) + 'd ago';
 }
-function localDayBounds(dateKey){
-  const [y,m,d]=dateKey.split('-').map(Number);
-  const start=new Date(y,m-1,d,0,0,0,0);
-  const end=new Date(y,m-1,d+1,0,0,0,0);
-  return {start:start.toISOString(),end:end.toISOString()};
+function dateKey(d){ d = new Date(d); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+const todayKey = () => dateKey(new Date());
+function dayBounds(key){ const [y, m, d] = key.split('-').map(Number); return { start: new Date(y, m - 1, d), end: new Date(y, m - 1, d + 1) }; }
+function rangeFilter(key){ const { start, end } = dayBounds(key); return `(created_at.gte."${start.toISOString()}",created_at.lt."${end.toISOString()}")`; }
+const fmt1 = v => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : (Number.isInteger(Number(v)) ? String(Number(v)) : Number(v).toFixed(1));
+function storageGet(store, key){ try { return store.getItem(key); } catch (e) { return null; } }
+function storageSet(store, key, val){ try { val === null ? store.removeItem(key) : store.setItem(key, val); } catch (e) {} }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+// ═════════════════════════════════════════════════════════════════════════════
+// SUPABASE (read-only from the dashboard)
+// ═════════════════════════════════════════════════════════════════════════════
+async function sbGet(table, params){
+  const res = await fetch(SB_URL + '/rest/v1/' + table + '?' + new URLSearchParams(params), { headers: SBH });
+  if (!res.ok) throw new Error(table + ': HTTP ' + res.status);
+  return res.json();
 }
-function setHistoryStatus(message){
-  const el=document.getElementById('history-status');
-  if(el) el.textContent=message;
+async function sbRpc(fn, body){
+  const res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { ...SBH, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  if (!res.ok) throw new Error(fn + ': HTTP ' + res.status + (res.status === 404 ? ' (run the SQL setup)' : ''));
+  return res.json();
 }
-// Load the newest saved sensor record independently of the selected history date.
-// This keeps the main sensor cards useful even when the ESP32 is offline.
-async function sbLoadLatestReading(){
-  try{
-    const params=new URLSearchParams({select:'created_at,soil,temperature,humidity,pump',order:'created_at.desc',limit:'1'});
-    const res=await fetch(SB_URL+'/rest/v1/sensor_readings?'+params.toString(),{headers:SBH});
-    if(!res.ok) throw new Error('Supabase returned HTTP '+res.status+'.');
-    const rows=await res.json();
-    if(!Array.isArray(rows)||rows.length===0) return;
-    const r=rows[0];
-    const recorded=new Date(r.created_at);
-    const stamp='Last saved: '+recorded.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    if(r.soil!==null&&r.soil!==undefined&&Number.isFinite(Number(r.soil))) updateSoil(Number(r.soil),false);
-    if(r.temperature!==null&&r.temperature!==undefined&&Number.isFinite(Number(r.temperature))) updateTemp(Number(r.temperature),false);
-    if(r.humidity!==null&&r.humidity!==undefined&&Number.isFinite(Number(r.humidity))) updateHum(Number(r.humidity),false);
-    ['soil-recorded-at','temp-recorded-at','hum-recorded-at'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=stamp;});
-    const offlineSince=document.getElementById('offline-since');
-    if(offlineSince) offlineSince.textContent='Last saved '+timeAgo(recorded);
-  }catch(e){
-    console.error('Latest Supabase reading error:',e);
+// Exact row count without downloading rows (avoids the 1000-row API limit).
+async function sbCount(table, params){
+  const res = await fetch(SB_URL + '/rest/v1/' + table + '?' + new URLSearchParams({ select: 'created_at', ...(params || {}) }), { method: 'HEAD', headers: { ...SBH, Prefer: 'count=exact' } });
+  if (!res.ok) throw new Error(table + ' count: HTTP ' + res.status);
+  const n = parseInt((res.headers.get('content-range') || '').split('/')[1], 10);
+  return Number.isFinite(n) ? n : 0;
+}
+function setDb(ok, err){
+  state.dbOk = ok;
+  $('db-notice').classList.toggle('show', !ok);
+  if (!ok){ $('db-detail').textContent = (err && err.message ? err.message + ' — ' : '') + 'retrying automatically.'; console.error(err); }
+}
+
+// Latest saved value of EACH sensor (works with ESP32 offline or MQTT disconnected).
+// Each sensor is queried separately so one empty column never leaves a card blank.
+async function loadLatestReading(){
+  try {
+    const latest = col => sbGet('sensor_readings', {
+      select: 'created_at,' + col, [col]: 'not.is.null', order: 'created_at.desc', limit: '1'
+    });
+    const [soil, temp, hum, pump] = await Promise.all([
+      latest('soil'), latest('temperature'), latest('humidity'), latest('pump')
+    ]);
+    setDb(true);
+
+    const rows = [soil[0], temp[0], hum[0]].filter(Boolean);
+    if (!rows.length) return;
+    const newest = new Date(Math.max(...rows.map(r => new Date(r.created_at).getTime())));
+    state.lastSavedAt = newest;
+    $('offline-detail').textContent = 'Last saved reading: ' + fmtFull(newest) + ' (' + ago(newest) + ')';
+
+    if (state.deviceOnline) return; // live MQTT data is fresher — never overwrite it
+    if (soil[0]) setSensor('soil', Number(soil[0].soil),        new Date(soil[0].created_at).getTime(), 'db');
+    if (temp[0]) setSensor('temp', Number(temp[0].temperature), new Date(temp[0].created_at).getTime(), 'db');
+    if (hum[0])  setSensor('hum',  Number(hum[0].humidity),     new Date(hum[0].created_at).getTime(),  'db');
+    if (pump[0] && state.pump === null){ state.pump = !!pump[0].pump; renderPump(); }
+  } catch (e) { setDb(false, e); }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// SENSOR CARDS
+// ═════════════════════════════════════════════════════════════════════════════
+function setSensor(key, v, at, src){
+  const s = SENSORS[key];
+  if (!Number.isFinite(v) || v < s.min || v > s.max) return; // reject garbage payloads
+  const cur = state.sensors[key];
+  if (src === 'db' && cur && cur.src === 'live' && cur.at >= at) return;
+  state.sensors[key] = { v, at, src };
+  if (key === 'soil') renderSoil(v); else if (key === 'temp') renderTemp(v); else renderHum(v);
+  renderAges();
+}
+function soilBand(v){
+  if (v < state.config.on)  return ['Dry', 'bad', 'Dry'];
+  if (v < state.config.off) return ['Moderate', 'warn', 'Moderate'];
+  if (v < 80)               return ['Good', 'good', 'Well watered'];
+  return ['Too wet', 'warn', 'Too wet'];
+}
+function setBadge(el, text, cls){ el.textContent = text; el.className = 'badge' + (cls ? ' ' + cls : ''); }
+function renderSoil(v){
+  const len = Math.round((v / 100) * 252);
+  $('soil-arc').setAttribute('stroke-dasharray', len + ' 252');
+  $('soil-val').textContent = Math.round(v) + '%';
+  const [badge, cls, status] = soilBand(v);
+  $('soil-arc').style.stroke = cls === 'bad' ? '#b5523b' : cls === 'warn' ? '#c0902b' : '#4a7c3f';
+  $('soil-status').textContent = status;
+  setBadge($('soil-badge'), badge, cls);
+}
+function renderTemp(v){
+  $('temp-val').innerHTML = v.toFixed(1) + '<span class="big-unit">°C</span>';
+  $('temp-val').style.color = v > 35 ? 'var(--red)' : v > 28 ? 'var(--amber)' : v < 5 ? 'var(--blue)' : 'var(--text)';
+  setBadge($('temp-badge'), v > 35 ? 'Hot' : v > 28 ? 'Warm' : v < 5 ? 'Cold' : 'Normal', v > 35 ? 'bad' : (v > 28 || v < 5) ? 'warn' : 'good');
+}
+function renderHum(v){
+  $('hum-val').innerHTML = v.toFixed(1) + '<span class="big-unit">%</span>';
+  setBadge($('hum-badge'), v < 30 ? 'Low' : v > 80 ? 'High' : 'Good', v < 30 ? 'bad' : v > 80 ? 'warn' : 'good');
+}
+function renderAges(){
+  ['soil', 'temp', 'hum'].forEach(k => {
+    const s = state.sensors[k], el = $(k + '-age'), card = $(k + '-card');
+    // ESP32 online + live value: the card is current, so no timestamp is shown.
+    if (state.deviceOnline && (!s || s.src === 'live')){
+      el.textContent = '';
+      card.classList.remove('from-db');
+      return;
+    }
+    if (!s){ el.textContent = 'No data yet'; card.classList.remove('from-db'); return; }
+    // Offline: show when this value was recorded. A live value was still valid when the
+    // ESP32 was last heard from (it publishes on change), so use that moment.
+    const at = s.src === 'live' ? Math.max(s.at, state.lastDeviceSeen || 0) : s.at;
+    el.textContent = 'Recorded ' + fmtFull(at);
+    card.classList.add('from-db');
+  });
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// HISTORY CHARTS (aggregated server-side → no 1000-row truncation)
+// ═════════════════════════════════════════════════════════════════════════════
+Chart.defaults.color = '#6e675a';
+Chart.defaults.borderColor = 'rgba(80,65,40,0.10)';
+Chart.defaults.font.family = "'Source Sans 3', system-ui, sans-serif";
+Chart.defaults.font.size = 12;
+
+// Dashed horizontal reference lines with a label (pump thresholds, hot/low/high limits)
+const refLinesPlugin = {
+  id: 'refLines',
+  afterDatasetsDraw(chart, args, opts){
+    const lines = (opts && opts.lines) || [];
+    const { ctx, chartArea: a, scales: { y } } = chart;
+    if (!a || !y) return;
+    ctx.save();
+    lines.forEach(l => {
+      if (!Number.isFinite(l.value) || l.value < y.min || l.value > y.max) return;
+      const py = y.getPixelForValue(l.value);
+      ctx.strokeStyle = l.color; ctx.fillStyle = l.color;
+      ctx.globalAlpha = 0.9; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = "600 11px 'Source Sans 3', sans-serif"; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+      ctx.fillText(l.label, a.right - 4, py - 3);
+    });
+    ctx.restore();
   }
-}
-async function sbLoadHistory(){
-  if(historyLoadInProgress) return;
-  historyLoadInProgress=true;
-  try{
-    // Get timestamps from the database to populate only dates that actually have readings.
-    const dateRes=await fetch(SB_URL+'/rest/v1/sensor_readings?select=created_at&order=created_at.desc&limit=10000',{headers:SBH});
-    if(!dateRes.ok) throw new Error('Could not load available dates ('+dateRes.status+').');
-    const dateRows=await dateRes.json();
-    if(!Array.isArray(dateRows)) throw new Error('Unexpected response from Supabase.');
+};
+// Friendly message instead of an empty grid
+const emptyStatePlugin = {
+  id: 'emptyState',
+  afterDraw(chart){
+    if (chart.data.datasets[0].data.length) return;
+    const { ctx, chartArea: a } = chart;
+    if (!a) return;
+    ctx.save();
+    ctx.fillStyle = '#9a917f'; ctx.font = "14px 'Source Sans 3', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('No readings for this day', (a.left + a.right) / 2, (a.top + a.bottom) / 2);
+    ctx.restore();
+  }
+};
+Chart.register(refLinesPlugin, emptyStatePlugin);
 
-    const dateSelect=document.getElementById('history-date');
-    const oldSelection=selectedHistoryDate || (dateSelect?dateSelect.value:'');
-    const uniqueDates=[...new Set(dateRows.map(r=>localDateKey(r.created_at)))];
-    // Query is newest-first, but sort date keys explicitly for consistent dropdown order.
-    uniqueDates.sort((a,b)=>b.localeCompare(a));
-    if(dateSelect){
-      dateSelect.innerHTML='';
-      if(uniqueDates.length===0){
-        dateSelect.innerHTML='<option value="">No dates available</option>';
-        selectedHistoryDate='';
-        [soilChart,tempChart,humChart].forEach(c=>updateChart(c,[],[]));
-        ['chart-soil-last','chart-temp-last','chart-hum-last'].forEach(id=>document.getElementById(id).textContent='—');
-        setHistoryStatus('No sensor readings found in Supabase.');
-        historyDateOptionsLoaded=true;
-        return;
+const CHART_DEF = {
+  soil: { id: 'chart-soil', color: '#4a7c3f', label: 'Soil moisture', unit: '%',  min: 0, max: 100 },
+  temp: { id: 'chart-temp', color: '#c0702b', label: 'Temperature',   unit: '°C' },
+  hum:  { id: 'chart-hum',  color: '#3d6f8e', label: 'Humidity',      unit: '%',  min: 0, max: 100 }
+};
+const CHART_UNITS = { soil: '%', temp: '°C', hum: '%' };
+
+function makeChart(k){
+  const d = CHART_DEF[k];
+  const ctx = $(d.id).getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 240);
+  grad.addColorStop(0, d.color + '22'); grad.addColorStop(1, d.color + '00');
+  return new Chart(ctx, {
+    type: 'line',
+    data: { datasets: [{ label: d.label, data: [], borderColor: d.color, backgroundColor: grad, borderWidth: 2,
+      pointRadius: 2.5, pointHoverRadius: 5, pointHitRadius: 12, pointBackgroundColor: d.color,
+      pointBorderColor: '#fffdf8', pointBorderWidth: 1, tension: 0.3, fill: true, spanGaps: 0 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'nearest', axis: 'x', intersect: false },
+      plugins: {
+        legend: { display: false },
+        refLines: { lines: [] },
+        tooltip: {
+          backgroundColor: '#fffdf8', borderColor: '#d5cbb6', borderWidth: 1, titleColor: '#2a2721', bodyColor: '#4f493e',
+          padding: 10, displayColors: false, titleFont: { size: 13, weight: '600' }, bodyFont: { size: 13 },
+          callbacks: {
+            title: items => items.length ? fmtTime(items[0].parsed.x) + ' – ' + fmtTime(items[0].parsed.x + state.history.bucket * 60000) : '',
+            label: c => 'Average: ' + fmt1(c.parsed.y) + d.unit,
+            afterLabel: c => {
+              const r = c.raw;
+              if (!r || !r.n) return '';
+              return ['Lowest ' + fmt1(r.min) + d.unit + ' · Highest ' + fmt1(r.max) + d.unit,
+                      r.n + ' reading' + (r.n === 1 ? '' : 's')];
+            }
+          }
+        }
+      },
+      scales: {
+        x: { type: 'time', time: { displayFormats: { minute: 'HH:mm', hour: 'HH:mm' } },
+             ticks: { maxTicksLimit: 6, maxRotation: 0, autoSkip: true },
+             grid: { display: false }, title: { display: false } },
+        y: { min: d.min, max: d.max, ticks: { maxTicksLimit: 6, callback: v => fmt1(v) + d.unit },
+             grid: { color: 'rgba(80,65,40,0.08)' }, border: { display: false } }
       }
-      uniqueDates.forEach(key=>{
-        const opt=document.createElement('option');
-        opt.value=key;
-        const [y,m,d]=key.split('-').map(Number);
-        opt.textContent=new Date(y,m-1,d).toLocaleDateString([], {weekday:'short',year:'numeric',month:'short',day:'numeric'});
-        dateSelect.appendChild(opt);
-      });
-      selectedHistoryDate=uniqueDates.includes(oldSelection)?oldSelection:uniqueDates[0];
-      dateSelect.value=selectedHistoryDate;
     }
-    historyDateOptionsLoaded=true;
-    await sbLoadSelectedDay(selectedHistoryDate);
-  }catch(e){
-    setHistoryStatus('History load failed: '+(e.message||'check Supabase connection/RLS permissions.'));
-    console.error('Supabase history error:',e);
-  }finally{
-    historyLoadInProgress=false;
-  }
+  });
 }
-async function onHistoryDateChange(){
-  const select=document.getElementById('history-date');
-  if(!select||!select.value) return;
-  selectedHistoryDate=select.value;
-  await sbLoadSelectedDay(selectedHistoryDate);
+const charts = { soil: makeChart('soil'), temp: makeChart('temp'), hum: makeChart('hum') };
+
+// Reference lines: soil uses the pump thresholds from the ESP32
+function updateRefLines(){
+  charts.soil.options.plugins.refLines.lines = [
+    { value: state.config.off, label: 'Pump stops above ' + state.config.off + '%', color: '#3d6f8e' },
+    { value: state.config.on,  label: 'Pump starts below ' + state.config.on + '%', color: '#b5523b' }
+  ];
+  charts.temp.options.plugins.refLines.lines = [ { value: 35, label: 'Hot (35°C)', color: '#b5523b' } ];
+  charts.hum.options.plugins.refLines.lines = [
+    { value: 80, label: 'Very humid (80%)', color: '#a8761a' },
+    { value: 30, label: 'Dry air (30%)',    color: '#b5523b' }
+  ];
+  Object.values(charts).forEach(c => c.update('none'));
 }
-async function sbLoadSelectedDay(dateKey){
-  if(!dateKey) return;
-  setHistoryStatus('Loading readings for '+dateKey+'…');
-  try{
-    const {start,end}=localDayBounds(dateKey);
-    const params=new URLSearchParams({
-      select:'created_at,soil,temperature,humidity',
-      and:'(created_at.gte.'+start+',created_at.lt.'+end+')',
-      order:'created_at.asc',
-      limit:'10000'
+updateRefLines();
+
+// Temperature axis: fit the data but never zoom in below a 10 °C span,
+// so 0.5 °C sensor noise doesn't look like a big swing.
+function fitTempAxis(c, pts){
+  if (!pts.length){ c.options.scales.y.min = 0; c.options.scales.y.max = 40; return; }
+  const lo = Math.min(...pts.map(p => p.min ?? p.y)), hi = Math.max(...pts.map(p => p.max ?? p.y));
+  const mid = (lo + hi) / 2, span = Math.max(hi - lo + 4, 10);
+  c.options.scales.y.min = Math.floor(mid - span / 2);
+  c.options.scales.y.max = Math.ceil(mid + span / 2);
+}
+
+function setHistoryStatus(msg){ $('history-status').textContent = msg; }
+function clearCharts(){
+  Object.keys(charts).forEach(k => {
+    charts[k].data.datasets[0].data = [];
+    charts[k].options.scales.x.min = undefined;
+    charts[k].options.scales.x.max = undefined;
+    if (k === 'temp') fitTempAxis(charts[k], []);
+    charts[k].update('none');
+    $('last-' + k).textContent = '—';
+    $('stats-' + k).innerHTML = '';
+    $('note-' + k).textContent = '';
+  });
+}
+function fillDateSelect(select, days, current, emptyText){
+  select.innerHTML = '';
+  if (!days.length){ select.innerHTML = '<option value="">' + emptyText + '</option>'; return ''; }
+  days.forEach(key => {
+    const o = document.createElement('option');
+    o.value = key;
+    o.textContent = fmtDay(key);
+    select.appendChild(o);
+  });
+  const chosen = days.includes(current) ? current : days[0]; // default: newest day
+  select.value = chosen;
+  return chosen;
+}
+
+async function loadHistoryDates(){
+  try {
+    const rows = await sbRpc('reading_dates', { tz: TZ });
+    setDb(true);
+    const days = rows.map(r => r.day);
+    const chosen = fillDateSelect($('history-date'), days, state.history.date, 'No readings yet');
+    $('csv-btn').disabled = !chosen;
+    if (!chosen){ state.history.date = ''; clearCharts(); setHistoryStatus('No sensor readings in Supabase yet.'); return; }
+    if (chosen !== state.history.date){ state.history.date = chosen; await loadHistoryDay(); }
+  } catch (e) { setDb(false, e); setHistoryStatus('Could not load dates.'); }
+}
+async function loadHistoryDay(silent){
+  const day = state.history.date;
+  if (!day) return;
+  if (!silent) setHistoryStatus('Loading ' + fmtDay(day) + '…');
+  try {
+    const rows = await sbRpc('readings_for_day', { p_day: day, tz: TZ, bucket_minutes: state.history.bucket });
+    setDb(true);
+    if (day !== state.history.date) return; // user switched day meanwhile
+    const bucketMs = state.history.bucket * 60000;
+    const { start, end } = dayBounds(day);
+
+    // Zoom the time axis to the part of the day that has data (at least 1 hour),
+    // so a short recording isn't squeezed into a corner of a 24-hour axis.
+    const xs = rows.map(r => new Date(r.bucket).getTime());
+    let lo = start.getTime(), hi = end.getTime();
+    if (xs.length){
+      lo = Math.max(start.getTime(), Math.min(...xs) - bucketMs);
+      hi = Math.min(end.getTime(), Math.max(...xs) + 2 * bucketMs);
+      if (hi - lo < 3600000){
+        hi = Math.min(end.getTime(), lo + 3600000);
+        lo = Math.max(start.getTime(), hi - 3600000);
+      }
+    }
+
+    Object.keys(charts).forEach(k => {
+      const c = charts[k], ds = c.data.datasets[0];
+      const pts = rows.filter(r => r[k + '_avg'] !== null).map(r => ({
+        x: new Date(r.bucket).getTime(), y: r[k + '_avg'], min: r[k + '_min'], max: r[k + '_max'], n: r.n
+      }));
+      ds.data = pts;
+      ds.spanGaps = bucketMs * 2.5;                 // a gap = ESP32 was offline → line breaks
+      ds.pointRadius = pts.length > 90 ? 0 : 2.5;   // dots when sparse, clean line when dense
+      c.options.scales.x.min = lo;
+      c.options.scales.x.max = hi;
+      if (k === 'temp') fitTempAxis(c, pts);
+      c.update('none');
+      renderStats(k, rows);
+      $('note-' + k).textContent = pts.length ? 'Averaged every ' + state.history.bucket + ' minutes. Hover a point for details.' : '';
     });
-    const res=await fetch(SB_URL+'/rest/v1/sensor_readings?'+params.toString(),{headers:SBH});
-    if(!res.ok) throw new Error('Supabase returned HTTP '+res.status+'.');
-    const rows=await res.json();
-    if(!Array.isArray(rows)) throw new Error('Unexpected readings response.');
-    if(rows.length===0){
-      [soilChart,tempChart,humChart].forEach(c=>updateChart(c,[],[]));
-      ['chart-soil-last','chart-temp-last','chart-hum-last'].forEach(id=>document.getElementById(id).textContent='—');
-      setHistoryStatus('No readings available for '+dateKey+'.');
-      return;
-    }
-    const labels=rows.map(r=>new Date(r.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
-    updateChart(soilChart,labels,rows.map(r=>r.soil));
-    updateChart(tempChart,labels,rows.map(r=>r.temperature));
-    updateChart(humChart,labels,rows.map(r=>r.humidity));
-    const last=rows[rows.length-1];
-    document.getElementById('chart-soil-last').textContent=last.soil==null?'—':last.soil+'%';
-    document.getElementById('chart-temp-last').textContent=last.temperature==null?'—':parseFloat(last.temperature).toFixed(1)+'°C';
-    document.getElementById('chart-hum-last').textContent=last.humidity==null?'—':parseFloat(last.humidity).toFixed(1)+'%';
-    setHistoryStatus(rows.length+' readings · '+dateKey+(dateKey===localDateKey(new Date())?' · live day':' · historical day'));
-  }catch(e){
-    setHistoryStatus('Could not load selected day: '+(e.message||'unknown error'));
-    console.error('Selected-day history error:',e);
-  }
+    const total = rows.reduce((a, r) => a + (r.n || 0), 0);
+    if (!rows.length){ setHistoryStatus('No readings on ' + fmtDay(day) + '.'); return; }
+    setHistoryStatus(total + ' readings' + (day === todayKey() ? ' · updates every minute' : ''));
+  } catch (e) { setDb(false, e); setHistoryStatus('Could not load ' + fmtDay(day) + '.'); }
 }
-function chartIsShowingToday(){return !!selectedHistoryDate && selectedHistoryDate===localDateKey(new Date());}
-let pirHistoryRows=[];
-let selectedPirHistoryDate='';
-async function sbLoadPIRHistory(){
-  const status=document.getElementById('pir-history-status');
-  try{
-    // Load persisted PIR timestamps from Supabase so the date selector reflects actual database dates.
-    const res=await fetch(SB_URL+'/rest/v1/pir_events?select=created_at&order=created_at.desc&limit=10000',{headers:SBH});
-    if(!res.ok) throw new Error('Supabase returned HTTP '+res.status+'.');
-    const rows=await res.json();
-    if(!Array.isArray(rows)) throw new Error('Unexpected PIR history response.');
-    pirHistoryRows=rows.map(r=>({created_at:r.created_at,date:new Date(r.created_at)})).filter(r=>!Number.isNaN(r.date.getTime()));
-    pirLog.length=0;
-    // Keep the in-memory live badge/history limited to the most recent 200 events.
-    pirHistoryRows.slice(0,200).reverse().forEach(r=>pirLog.push(r.date));
-    refreshPIRBadge();
-    if(pirHistoryRows.length) document.getElementById('pir-last').textContent='Last event: '+fmtFull(pirHistoryRows[0].date);
-    const dateSelect=document.getElementById('pir-history-date');
-    const uniqueDates=[...new Set(pirHistoryRows.map(r=>localDateKey(r.created_at)))].sort((a,b)=>b.localeCompare(a));
-    dateSelect.innerHTML='';
-    if(!uniqueDates.length){
-      dateSelect.innerHTML='<option value="">No dates available</option>';
-      selectedPirHistoryDate='';
-      renderPirHistoryForDate('');
-      if(status) status.textContent='No PIR events found in Supabase.';
-      return;
+function renderStats(k, rows){
+  const f = { soil: 'soil', temp: 'temp', hum: 'hum' }[k];
+  const valid = rows.filter(r => r[f + '_avg'] !== null);
+  if (!valid.length){ $('stats-' + k).innerHTML = ''; $('last-' + k).textContent = '—'; return; }
+  const min = Math.min(...valid.map(r => r[f + '_min']));
+  const max = Math.max(...valid.map(r => r[f + '_max']));
+  const n = valid.reduce((a, r) => a + r.n, 0);
+  const avg = valid.reduce((a, r) => a + r[f + '_avg'] * r.n, 0) / n;
+  const u = CHART_UNITS[k];
+  $('stats-' + k).innerHTML = [['Min', min], ['Avg', avg], ['Max', max]].map(([l, v]) => `<div class="chart-stat"><span>${l}</span><b>${fmt1(v)}${u}</b></div>`).join('');
+  const last = valid[valid.length - 1];
+  $('last-' + k).textContent = 'Latest ' + fmt1(last[f + '_avg']) + u + ' · ' + fmtTime(last.bucket);
+}
+function onHistoryDateChange(){ state.history.date = $('history-date').value; loadHistoryDay(); }
+function onBucketChange(){ state.history.bucket = parseInt($('history-bucket').value, 10) || 5; loadHistoryDay(); }
+
+// CSV export of raw rows for the selected day (paged past the 1000-row limit).
+async function exportCsv(){
+  const day = state.history.date;
+  if (!day) return;
+  const btn = $('csv-btn'); btn.disabled = true;
+  try {
+    const all = [], page = 1000;
+    for (let offset = 0; offset < 100000; offset += page){
+      setHistoryStatus('Exporting… ' + all.length + ' rows');
+      const rows = await sbGet('sensor_readings', { select: 'created_at,soil,temperature,humidity,pump', and: rangeFilter(day), order: 'created_at.asc', limit: String(page), offset: String(offset) });
+      all.push(...rows);
+      if (rows.length < page) break;
     }
-    uniqueDates.forEach(key=>{
-      const opt=document.createElement('option'); opt.value=key;
-      const [y,m,d]=key.split('-').map(Number);
-      opt.textContent=new Date(y,m-1,d).toLocaleDateString([],{weekday:'short',year:'numeric',month:'short',day:'numeric'});
-      dateSelect.appendChild(opt);
+    const lines = ['local_time,utc_time,soil_percent,temperature_c,humidity_percent,pump'];
+    all.forEach(r => {
+      const d = new Date(r.created_at);
+      lines.push([dateKey(d) + ' ' + d.toTimeString().slice(0, 8), r.created_at, r.soil ?? '', r.temperature ?? '', r.humidity ?? '', r.pump === null ? '' : (r.pump ? 1 : 0)].join(','));
     });
-    selectedPirHistoryDate=uniqueDates[0];
-    dateSelect.value=selectedPirHistoryDate;
-    renderPirHistoryForDate(selectedPirHistoryDate);
-  }catch(e){
-    if(status) status.textContent='Could not load PIR history: '+(e.message||'check Supabase permissions.');
-    console.error('Supabase PIR history error:',e);
-  }
-}
-function onPirHistoryDateChange(){
-  const select=document.getElementById('pir-history-date');
-  selectedPirHistoryDate=select?select.value:'';
-  renderPirHistoryForDate(selectedPirHistoryDate);
-}
-function renderPirHistoryForDate(dateKey){
-  const list=document.getElementById('modal-list');
-  const status=document.getElementById('pir-history-status');
-  const filtered=dateKey?pirHistoryRows.filter(r=>localDateKey(r.created_at)===dateKey):[];
-  const newestFirst=[...filtered].sort((a,b)=>b.date-a.date);
-  document.getElementById('modal-filter-count').textContent=newestFirst.length+' entr'+(newestFirst.length===1?'y':'ies');
-  if(status) status.textContent=dateKey?(newestFirst.length+' PIR event'+(newestFirst.length===1?'':'s')+' on '+dateKey):'No PIR events available.';
-  if(!newestFirst.length){
-    list.innerHTML='<div class="modal-empty"><i class="ti ti-eye-off"></i>No motion events recorded for this date</div>';
-    return;
-  }
-  let html='';
-  newestFirst.forEach((row,i)=>{
-    const d=row.date, isLast=i===newestFirst.length-1;
-    html+=`<div class="pir-item${isLast?' pir-item-last':''}">
-      <div class="pir-item-line"><div class="pir-item-dot"></div>${!isLast?'<div class="pir-item-connector"></div>':''}</div>
-      <div class="pir-item-body"><div class="pir-item-top"><span class="pir-item-num">#${newestFirst.length-i}</span><span class="pir-item-ago">${timeAgo(d)}</span></div>
-      <div class="pir-item-time">${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div>
-      <div class="pir-item-date">${d.toLocaleDateString([],{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div></div></div>`;
-  });
-  list.innerHTML=html;
+    const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'smartfarm_' + day + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setHistoryStatus('Exported ' + all.length + ' rows for ' + day + '.');
+  } catch (e) { setDb(false, e); setHistoryStatus('Export failed.'); }
+  finally { btn.disabled = false; }
 }
 
-// ── CHARTS ───────────────────────────────────────────────────────────────────
-Chart.defaults.color='#8896b3';
-Chart.defaults.borderColor='rgba(99,179,237,0.05)';
-Chart.defaults.font.family="'JetBrains Mono',monospace";
-Chart.defaults.font.size=10;
-
-function makeChart(id,color,gradTop,gradBot){
-  const ctx=document.getElementById(id).getContext('2d');
-  const grad=ctx.createLinearGradient(0,0,0,110);
-  grad.addColorStop(0,gradTop);
-  grad.addColorStop(1,gradBot);
-  return new Chart(ctx,{
-    type:'line',
-    data:{labels:[],datasets:[{data:[],borderColor:color,backgroundColor:grad,borderWidth:1.5,pointRadius:0,tension:0.4,fill:true}]},
-    options:{responsive:true,maintainAspectRatio:false,resizeDelay:0,animation:false,
-      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'rgba(17,24,39,0.9)',borderColor:'rgba(99,179,237,0.15)',borderWidth:1,padding:10,titleFont:{size:11},bodyFont:{size:11}}},
-      scales:{x:{ticks:{maxTicksLimit:4,maxRotation:0},grid:{display:false}},y:{ticks:{maxTicksLimit:4},grid:{color:'rgba(99,179,237,0.04)'}}}}
-  });
-}
-function updateChart(chart,labels,data){ chart.data.labels=labels; chart.data.datasets[0].data=data; chart.update('none'); }
-function pushToChart(chart,label,value,lastEl){
-  chart.data.labels.push(label);
-  chart.data.datasets[0].data.push(value);
-  if(chart.data.labels.length>50){ chart.data.labels.shift(); chart.data.datasets[0].data.shift(); }
-  chart.update('none');
-  if(lastEl) lastEl.textContent=typeof value==='number'&&!Number.isInteger(value)?value.toFixed(1):value+(lastEl.id.includes('soil')?'%':lastEl.id.includes('temp')?'°C':'%');
-}
-
-const soilChart=makeChart('chart-soil','#10d9a0','rgba(16,217,160,0.18)','rgba(16,217,160,0)');
-const tempChart=makeChart('chart-temp','#f5a623','rgba(245,166,35,0.18)','rgba(245,166,35,0)');
-const humChart =makeChart('chart-hum', '#60a5fa','rgba(96,165,250,0.18)','rgba(96,165,250,0)');
-
-// ── STATE ────────────────────────────────────────────────────────────────────
-const DEFAULT_HOST='39d75f9fc43d497a9f30f8049a65f429.s1.eu.hivemq.cloud';
-const DEFAULT_PORT='8884';
-const STORAGE_KEY='smartfarm_v2';
-let client=null,pumpState=false,startTime=null,lastDeviceSeen=0,deviceOnline=false;
-const pirLog=[]; // array of Date objects
-let sessionPIR=0;
-let pendingSoil=null,pendingTemp=null,pendingHum=null,pendingPump=null;
-
-setInterval(async()=>{
-  if(pendingSoil!==null&&pendingTemp!==null&&pendingHum!==null){
-    await sbInsertReading(pendingSoil,pendingTemp,pendingHum,pendingPump);
-    await sbLoadHistory();
-    pendingSoil=pendingTemp=pendingHum=null;
-  }
-},30000);
-
-// ── HELPERS ──────────────────────────────────────────────────────────────────
-function fmtTime(d){ return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
-function fmtFull(d){ return d.toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
-function fmtDate(d){ return d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}); }
-function fmtUptime(s){ return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor((s%3600)/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
-function timeAgo(d){
-  const s=Math.floor((Date.now()-d)/1000);
-  if(s<60) return s+'s ago';
-  if(s<3600) return Math.floor(s/60)+'m ago';
-  if(s<86400) return Math.floor(s/3600)+'h ago';
-  return Math.floor(s/86400)+'d ago';
-}
-function isToday(d){ const t=new Date(); return d.getDate()===t.getDate()&&d.getMonth()===t.getMonth()&&d.getFullYear()===t.getFullYear(); }
-
-function refreshPIRBadge(){
-  const c=pirLog.length;
-  document.getElementById('pir-count-badge').textContent=c+' event'+(c!==1?'s':'');
-  document.getElementById('pir-modal-count').textContent=c;
-}
-
-// ── BOOT ─────────────────────────────────────────────────────────────────────
-window.addEventListener('load',async()=>{
-  await sbLoadLatestReading();
-  await sbLoadHistory();
-  await sbLoadPIRHistory();
-  const raw=sessionStorage.getItem(STORAGE_KEY);
-  if(!raw) return;
-  try{
-    const cfg=JSON.parse(raw);
-    if(cfg.user&&cfg.pass){
-      document.getElementById('cfg-host').value=cfg.host||DEFAULT_HOST;
-      document.getElementById('cfg-port').value=cfg.port||DEFAULT_PORT;
-      document.getElementById('cfg-user').value=cfg.user;
-      document.getElementById('cfg-pass').value=cfg.pass;
-      doConnect(true);
+// ═════════════════════════════════════════════════════════════════════════════
+// PIR
+// ═════════════════════════════════════════════════════════════════════════════
+async function loadPirSummary(){
+  try {
+    const [total, today, latest, dates] = await Promise.all([
+      sbCount('pir_events'),
+      sbCount('pir_events', { and: rangeFilter(todayKey()) }),
+      sbGet('pir_events', { select: 'created_at', order: 'created_at.desc', limit: '1' }),
+      sbRpc('pir_dates', { tz: TZ })
+    ]);
+    setDb(true);
+    state.pir.total = total; state.pir.today = today;
+    if (latest.length){
+      const t = new Date(latest[0].created_at);
+      if (!state.lastMotionAt || t > state.lastMotionAt) state.lastMotionAt = t;
     }
-  }catch(e){}
-});
-
-// ── UI ───────────────────────────────────────────────────────────────────────
-function showDashboard(){ document.getElementById('loggedout-screen').style.display='none'; document.getElementById('main-dashboard').classList.add('visible'); }
-function hideDashboard(){ document.getElementById('main-dashboard').classList.remove('visible'); document.getElementById('loggedout-screen').style.display=''; }
-function setConnStatus(s){
-  const p=document.getElementById('conn-pill'); p.className='conn-pill '+s;
-  document.getElementById('conn-label').textContent=s==='connected'?'Connected':s==='connecting'?'Connecting…':'Disconnected';
+    const days = dates.map(r => r.day);
+    const chosen = fillDateSelect($('pir-history-date'), days, state.pir.selectedDate, 'No events yet');
+    if (chosen !== state.pir.selectedDate || $('pir-modal').classList.contains('open')){ state.pir.selectedDate = chosen; if (chosen) loadPirDay(chosen); else renderPirList([], ''); }
+    renderMotion();
+  } catch (e) { setDb(false, e); }
 }
-function setDeviceStatus(online){
-  const p=document.getElementById('device-pill'); p.className='device-pill visible '+(online?'online':'offline');
-  document.getElementById('device-label').textContent=online?'Online':'Offline';
-  const n=document.getElementById('esp-offline-notice');
-  if(online) n.classList.remove('show');
-  else{ n.classList.add('show'); document.getElementById('offline-since').textContent=fmtTime(new Date()); }
+async function loadPirDay(day){
+  state.pir.selectedDate = day;
+  if (!day){ renderPirList([], ''); return; }
+  try {
+    const rows = await sbGet('pir_events', { select: 'created_at', and: rangeFilter(day), order: 'created_at.desc', limit: '1000' });
+    setDb(true);
+    if (day === state.pir.selectedDate) renderPirList(rows, day);
+  } catch (e) { setDb(false, e); }
 }
-function hideDevicePill(){ document.getElementById('device-pill').className='device-pill'; }
-function openMenu(){
-  if(client&&client.connected){
-    document.getElementById('acct-username').textContent=document.getElementById('cfg-user').value||'—';
-    document.getElementById('acct-host').textContent=document.getElementById('cfg-host').value||DEFAULT_HOST;
-    document.getElementById('acct-events').textContent=pirLog.length;
-    if(startTime) document.getElementById('acct-uptime').textContent=fmtUptime(Math.floor((Date.now()-startTime)/1000));
-    document.getElementById('acct-overlay').classList.add('open');
-  } else document.getElementById('login-overlay').classList.add('open');
+function renderPirList(rows, day){
+  const list = $('modal-list');
+  $('modal-filter-count').textContent = rows.length + (rows.length === 1000 ? '+ (latest 1000)' : '') + ' event' + (rows.length === 1 ? '' : 's');
+  if (!rows.length){ list.innerHTML = '<div class="modal-empty"><i class="ti ti-eye-off"></i>' + (day ? 'No motion events on this day' : 'No motion events recorded yet') + '</div>'; return; }
+  list.innerHTML = rows.map((r, i) => {
+    const last = i === rows.length - 1;
+    return `<div class="pir-item"><div class="pir-item-line"><div class="pir-item-dot"></div>${last ? '' : '<div class="pir-item-connector"></div>'}</div>
+      <div class="pir-item-body"><span class="pir-item-time">${escapeHtml(fmtTimeS(r.created_at))}</span><span class="pir-item-ago">#${rows.length - i} · ${escapeHtml(ago(r.created_at))}</span></div></div>`;
+  }).join('');
 }
-function closeLogin(){ document.getElementById('login-overlay').classList.remove('open'); }
-function closeAcct() { document.getElementById('acct-overlay').classList.remove('open'); }
-function handleLoginOverlayClick(e){ if(e.target===document.getElementById('login-overlay')) closeLogin(); }
-function handleAcctOverlayClick(e) { if(e.target===document.getElementById('acct-overlay'))  closeAcct(); }
-
-// ── CONNECT ──────────────────────────────────────────────────────────────────
-function doConnect(silent=false){
-  const host=document.getElementById('cfg-host').value.trim()||DEFAULT_HOST;
-  const port=document.getElementById('cfg-port').value.trim()||DEFAULT_PORT;
-  const user=document.getElementById('cfg-user').value.trim();
-  const pass=document.getElementById('cfg-pass').value.trim();
-  if(!user||!pass){ document.getElementById('cfg-status').textContent='⚠ Enter username and password.'; return; }
-  if(client){ try{client.end(true);}catch(e){} }
-  setConnStatus('connecting');
-  if(!silent) document.getElementById('cfg-status').textContent='Connecting to '+host+'…';
-  client=mqtt.connect(`wss://${host}:${port}/mqtt`,{username:user,password:pass,clientId:'farm_'+Math.random().toString(16).slice(2,8),reconnectPeriod:3000,connectTimeout:10000,clean:true});
-  client.on('connect',()=>{
-    setConnStatus('connected'); startTime=new Date(); showDashboard(); setDeviceStatus(false);
-    sessionStorage.setItem(STORAGE_KEY,JSON.stringify({host,port,user,pass}));
-    if(!silent){ document.getElementById('cfg-status').textContent='✓ Connected!'; setTimeout(closeLogin,800); }
-    ['esp32/soil','esp32/temperature','esp32/humidity','esp32/pump','esp32/motion','esp32/status'].forEach(t=>client.subscribe(t));
-  });
-  client.on('error',()=>{ setConnStatus('disconnected'); if(!silent) document.getElementById('cfg-status').textContent='✗ Connection failed.'; try{client.end();}catch(e){} });
-  client.on('offline',()=>{ setConnStatus('disconnected'); if(deviceOnline){deviceOnline=false;setDeviceStatus(false);} });
-  client.on('message',(topic,payload)=>{
-  const val=payload.toString(),now=new Date();
-  document.getElementById('last-update').textContent='Last update · '+fmtTime(now);
-  if      (topic==='esp32/status')      {
-    if (val==='online') { if(!deviceOnline){deviceOnline=true;setDeviceStatus(true);} }
-    else                { deviceOnline=false; setDeviceStatus(false); }
-  }
-  else if (topic==='esp32/soil')        { const v=parseInt(val); updateSoil(v); pendingSoil=v; }
-  else if (topic==='esp32/temperature') { const v=parseFloat(val); updateTemp(v); pendingTemp=v; }
-  else if (topic==='esp32/humidity')    { const v=parseFloat(val); updateHum(v);  pendingHum=v; }
-  else if (topic==='esp32/pump')        { updatePump(val==='1'); pendingPump=val==='1'; }
-  else if (topic==='esp32/motion')      { updatePIR(val==='1',now); }
-});
-}
-function doLogout(){
-  if(client){ try{client.end(true);}catch(e){} client=null; }
-  sessionStorage.removeItem(STORAGE_KEY); setConnStatus('disconnected'); hideDashboard(); hideDevicePill();
-  document.getElementById('esp-offline-notice').classList.remove('show');
-  deviceOnline=false; lastDeviceSeen=0; startTime=null;
-  document.getElementById('cfg-pass').value=''; document.getElementById('cfg-user').value='';
-  document.getElementById('cfg-status').textContent=''; closeAcct();
-}
-
-// ── SENSOR UPDATES ───────────────────────────────────────────────────────────
-function updateSoil(v,addChartPoint=true){
-  const arc=document.getElementById('soil-arc');
-  arc.setAttribute('stroke-dasharray',Math.round((v/100)*251)+' '+(251-Math.round((v/100)*251)));
-  document.getElementById('soil-val').textContent=v+'%';
-  document.getElementById('soil-status').textContent=v<30?'DRY — PUMP ON':v<60?'MODERATE':v<80?'WELL WATERED':'TOO WET';
-  const b=document.getElementById('soil-badge'); b.textContent=v<30?'Dry':v<60?'Moderate':'Good'; b.className='card-badge '+(v<30?'bad':v<60?'warn':'good');
-  if(addChartPoint&&chartIsShowingToday()) pushToChart(soilChart,fmtTime(new Date()),v,document.getElementById('chart-soil-last'));
-}
-function updateTemp(v,addChartPoint=true){
-  const el=document.getElementById('temp-val');
-  el.innerHTML=parseFloat(v).toFixed(1)+'<span class="big-unit">°C</span>';
-  el.style.color=v>35?'var(--red)':v>28?'var(--amber)':'var(--text)';
-  const b=document.getElementById('temp-badge'); b.textContent=v>35?'Hot':v>28?'Warm':'Normal'; b.className='card-badge '+(v>35?'bad':v>28?'warn':'good');
-  if(addChartPoint&&chartIsShowingToday()) pushToChart(tempChart,fmtTime(new Date()),v,document.getElementById('chart-temp-last'));
-}
-function updateHum(v,addChartPoint=true){
-  const el=document.getElementById('hum-val');
-  el.innerHTML=parseFloat(v).toFixed(1)+'<span class="big-unit">%</span>';
-  const b=document.getElementById('hum-badge'); b.textContent=v<30?'Low':v>80?'High':'Good'; b.className='card-badge '+(v<30?'bad':v>80?'warn':'good');
-  if(addChartPoint&&chartIsShowingToday()) pushToChart(humChart,fmtTime(new Date()),v,document.getElementById('chart-hum-last'));
-}
-function updatePIR(motion,now){
-  document.getElementById('pir-dot').className='pir-dot'+(motion?' active':'');
-  document.getElementById('pir-text').textContent=motion?'Motion detected!':'No motion';
-  document.getElementById('pir-text').style.color=motion?'var(--red)':'var(--text)';
-  document.getElementById('pir-card').className='s-card pir'+(motion?' motion-active':'');
-  const iw=document.getElementById('pir-icon-wrap'); if(iw) iw.className='card-icon-wrap '+(motion?'red':'purple');
-  const ab=document.getElementById('alert-banner');
-  ab.className='alert-banner '+(motion?'motion':'clear');
-  document.getElementById('alert-icon').className=motion?'ti ti-alert-triangle':'ti ti-shield-check';
-  document.getElementById('alert-msg').textContent=motion?'⚠ Motion detected by PIR sensor!':'All clear — no motion detected';
-  document.getElementById('alert-time').textContent=motion?fmtTime(now):'';
-  if(motion){
-    pirLog.push(now); sessionPIR++;
-    if(pirLog.length>200) pirLog.shift();
-    document.getElementById('pir-last').textContent='Last: '+fmtFull(now);
-    refreshPIRBadge();
-    sbInsertPIR();
-  }
-}
-function updatePump(state){
-  pumpState=state;
-  document.getElementById('pump-icon').className='pump-icon'+(state?' on':'');
-  document.getElementById('pump-badge').textContent=state?'ON':'OFF';
-  document.getElementById('pump-badge').className='pump-state-badge'+(state?' on':'');
-  const btn=document.getElementById('pump-btn');
-  btn.innerHTML=state?'<i class="ti ti-power"></i> Turn OFF':'<i class="ti ti-power"></i> Turn ON';
-  btn.className='pump-toggle'+(state?' on':'');
-}
-function togglePump(){ if(!client||!client.connected){openMenu();return;} const n=!pumpState; client.publish('esp32/pump/control',n?'1':'0'); updatePump(n); }
-
-// ── PIR MODAL ────────────────────────────────────────────────────────────────
 function openPirModal(){
-  const c=pirHistoryRows.length||pirLog.length;
-  const todayCount=pirHistoryRows.filter(r=>isToday(r.date)).length || pirLog.filter(d=>isToday(d)).length;
-  document.getElementById('modal-total').textContent=c;
-  document.getElementById('modal-today').textContent=todayCount;
-  document.getElementById('modal-session').textContent=sessionPIR;
-  document.getElementById('modal-head-sub').textContent=c+' event'+(c!==1?'s':'')+' recorded in Supabase';
-  const select=document.getElementById('pir-history-date');
-  if(select && selectedPirHistoryDate) select.value=selectedPirHistoryDate;
-  renderPirHistoryForDate(selectedPirHistoryDate);
-  document.getElementById('pir-modal').classList.add('open');
+  $('modal-total').textContent = state.pir.total;
+  $('modal-today').textContent = state.pir.today;
+  $('modal-session').textContent = state.sessionPIR;
+  $('modal-head-sub').textContent = state.pir.total + ' event' + (state.pir.total === 1 ? '' : 's') + ' stored in Supabase';
+  $('pir-modal').classList.add('open');
+  if (state.pir.selectedDate) loadPirDay(state.pir.selectedDate);
+  loadPirSummary();
 }
-function closePirModal(){ document.getElementById('pir-modal').classList.remove('open'); }
-function handleModalClick(e){ if(e.target===document.getElementById('pir-modal')) closePirModal(); }
+function closePirModal(){ $('pir-modal').classList.remove('open'); }
 
+function onMotion(m, retained){
+  const rising = m && !state.motion;
+  state.motion = m; state.motionKnown = true;
+  // Count only real 0→1 edges, never the retained value delivered on subscribe.
+  if (rising && !retained){
+    state.sessionPIR++;
+    state.lastMotionAt = new Date();
+    notifyMotion();
+    setTimeout(loadPirSummary, 4000); // ESP32 logs the event; refresh counts from DB
+  }
+  renderMotion();
+}
+function renderMotion(){
+  const known = state.mqttConnected && state.deviceOnline && state.motionKnown;
+  const m = known && state.motion;
+  $('pir-dot').className = 'pir-dot' + (m ? ' active' : known ? ' ok' : '');
+  $('pir-text').textContent = !known ? 'Status unknown' : m ? 'Motion detected!' : 'No motion';
+  $('pir-text').style.color = m ? 'var(--red)' : 'var(--text)';
+  $('pir-card').classList.toggle('motion-active', m);
+  $('pir-icon-wrap').className = 'card-icon-wrap ' + (m ? 'red' : 'purple');
+  $('pir-last').textContent = 'Last motion: ' + (state.lastMotionAt ? fmtFull(state.lastMotionAt) + ' · ' + ago(state.lastMotionAt) : '—');
+  setBadge($('pir-today-badge'), state.pir.today + ' today', state.pir.today ? 'warn' : '');
+  $('pir-total-count').textContent = state.pir.total;
 
-// ── TICKERS ──────────────────────────────────────────────────────────────────
-setInterval(()=>{ if(!startTime) return; document.getElementById('uptime-label').textContent='Uptime '+fmtUptime(Math.floor((Date.now()-startTime)/1000)); },1000);
-setInterval(()=>{ sbLoadLatestReading(); },60000);
+  const ab = $('alert-banner');
+  ab.className = 'alert-banner' + (m ? ' motion' : known ? ' clear' : '');
+  $('alert-icon').className = 'ti ' + (m ? 'ti-alert-triangle' : known ? 'ti-shield-check' : 'ti-help-circle');
+  $('alert-msg').textContent = m ? 'Motion detected by PIR sensor!' : known ? 'All clear — no motion' :
+    'Live motion status unavailable — ' + (state.mqttConnected ? 'ESP32 offline' : 'not connected to MQTT');
+  $('alert-time').textContent = state.lastMotionAt ? 'last ' + ago(state.lastMotionAt) : '';
+}
 
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Browser notifications
+function renderAlertsBtn(){
+  $('alerts-btn').setAttribute('aria-pressed', state.alerts ? 'true' : 'false');
+  $('alerts-icon').className = 'ti ' + (state.alerts ? 'ti-bell-ringing' : 'ti-bell-off');
+}
+async function toggleAlerts(){
+  if (!('Notification' in window)){ setFeedback('This browser does not support notifications.', 'warn'); return; }
+  if (state.alerts){ state.alerts = false; }
+  else { const p = await Notification.requestPermission(); state.alerts = p === 'granted'; }
+  storageSet(localStorage, ALERTS_KEY, state.alerts ? '1' : null);
+  renderAlertsBtn();
+}
+function notifyMotion(){
+  if (!state.alerts || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const title = 'SmartFarm: motion detected', opts = { body: 'PIR sensor triggered at ' + fmtTimeS(new Date()), tag: 'smartfarm-motion' };
+  try { new Notification(title, opts); }
+  catch (e) { if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.showNotification(title, opts)); }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// DEVICE / CONNECTION STATUS
+// ═════════════════════════════════════════════════════════════════════════════
+function setConn(s){
+  const p = $('conn-pill');
+  p.className = 'pill ' + (s === 'connected' ? 'ok' : s === 'connecting' ? 'wait' : '');
+  $('conn-label').textContent = s === 'connected' ? 'MQTT' : s === 'connecting' ? 'Connecting…' : 'MQTT off';
+  $('mqtt-notice').classList.toggle('show', s !== 'connected');
+}
+function applyRetainedSensors(){
+  Object.entries(state.retainedSensors).forEach(([k, v]) => setSensor(k, v, Date.now(), 'live'));
+  state.retainedSensors = {};
+}
+function setDeviceOnline(on){
+  if (state.deviceOnline === on){ renderDevice(); return; }
+  state.deviceOnline = on;
+  if (on) applyRetainedSensors();
+  if (!on){
+    state.retainedSensors = {};
+    if (state.pumpPending !== null){ clearTimeout(state.pumpAckTimer); state.pumpPending = null; }
+    loadLatestReading();
+  }
+  renderDevice(); renderMotion(); renderControls(); renderAges(); renderPump();
+}
+function renderDevice(){
+  const p = $('device-pill'), inGrace = state.mqttConnected && Date.now() - state.connectedAt < CONNECT_GRACE_MS;
+  if (!state.mqttConnected){ p.className = 'pill'; $('device-label').textContent = 'ESP32 ?'; }
+  else if (state.deviceOnline){ p.className = 'pill ok'; $('device-label').textContent = 'ESP32 online'; }
+  else if (inGrace){ p.className = 'pill wait'; $('device-label').textContent = 'Checking…'; }
+  else { p.className = 'pill bad'; $('device-label').textContent = 'ESP32 offline'; }
+  $('esp-offline-notice').classList.toggle('show', state.mqttConnected && !state.deviceOnline && !inGrace);
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// MQTT
+// ═════════════════════════════════════════════════════════════════════════════
+function doConnect(silent){
+  const host = $('cfg-host').value.trim() || DEFAULT_HOST;
+  const port = $('cfg-port').value.trim() || DEFAULT_PORT;
+  const user = $('cfg-user').value.trim();
+  const pass = $('cfg-pass').value;
+  const remember = $('cfg-remember').checked;
+  if (!user || !pass){ $('cfg-status').textContent = '⚠ Enter username and password.'; return; }
+  if (state.client){ try { state.client.end(true); } catch (e) {} }
+  setConn('connecting');
+  $('cfg-status').textContent = 'Connecting to ' + host + '…';
+
+  const c = mqtt.connect(`wss://${host}:${port}/mqtt`, {
+    username: user, password: pass,
+    clientId: 'dash_' + Math.random().toString(16).slice(2, 10),
+    reconnectPeriod: 5000, connectTimeout: 10000, clean: true
+  });
+  state.client = c;
+
+  c.on('connect', () => {
+    state.mqttConnected = true; state.connectedAt = Date.now();
+    state.startTime = state.startTime || new Date();
+    state.mqttUser = user; state.mqttHost = host;
+    setConn('connected');
+    storageSet(sessionStorage, STORAGE_KEY, remember ? JSON.stringify({ host, port, user, pass }) : null);
+    c.subscribe([T.soil, T.temp, T.hum, T.pump, T.motion, T.status, T.mode, T.config], { qos: 1 });
+    $('cfg-status').textContent = '✓ Connected';
+    if (!silent) setTimeout(closeLogin, 600);
+    renderDevice(); renderMotion(); renderControls();
+  });
+  c.on('reconnect', () => setConn('connecting'));
+  c.on('close', () => {
+    if (state.client !== c) return;
+    state.mqttConnected = false;
+    setConn(c.reconnecting ? 'connecting' : 'disconnected');
+    setDeviceOnline(false);
+    renderDevice(); renderMotion(); renderControls();
+  });
+  c.on('error', err => {
+    $('cfg-status').textContent = '✗ ' + (err && err.message ? err.message : 'Connection failed');
+    // Wrong credentials: stop the reconnect loop instead of retrying forever.
+    if (err && [4, 5, 134, 135].includes(err.code)){
+      storageSet(sessionStorage, STORAGE_KEY, null);
+      try { c.end(true); } catch (e) {}
+      setConn('disconnected');
+      if (silent) openMenu();
+    }
+  });
+  c.on('message', onMessage);
+}
+
+function onMessage(topic, payload, packet){
+  const val = payload.toString().trim();
+  const retained = !!(packet && packet.retain);
+  const now = Date.now();
+
+  // Retained messages are old by definition — they do not prove the ESP32 is alive.
+  if (!retained){
+    state.lastDeviceSeen = now; state.lastLiveAt = now;
+    if (!state.deviceOnline && topic !== T.status) setDeviceOnline(true);
+  }
+
+  switch (topic){
+    case T.status:
+      if (val === 'online'){ state.lastDeviceSeen = now; setDeviceOnline(true); }
+      else setDeviceOnline(false);
+      break;
+    case T.soil: case T.temp: case T.hum: {
+      const key = topic === T.soil ? 'soil' : topic === T.temp ? 'temp' : 'hum';
+      const v = SENSORS[key].parse(val);
+      if (retained){
+        // Retained = last value the ESP32 published. Only trust it if the ESP32 is online.
+        state.retainedSensors[key] = v;
+        if (state.deviceOnline) applyRetainedSensors();
+        break;
+      }
+      setSensor(key, v, now, 'live');
+      break;
+    }
+    case T.pump:
+      if (val === '1' || val === '0') onPumpState(val === '1');
+      break;
+    case T.motion:
+      if (val === '1' || val === '0') onMotion(val === '1', retained);
+      break;
+    case T.mode:
+      if (val === 'auto' || val === 'manual'){
+        const changed = state.mode !== val;
+        state.mode = val;
+        if (changed && state.feedback && state.feedback.waitMode === val) setFeedback('Mode set to ' + val + '.', 'good');
+        renderControls();
+      }
+      break;
+    case T.config: {
+      const m = val.match(/^(\d{1,3})\s*,\s*(\d{1,3})$/);
+      if (m){
+        state.config = { on: +m[1], off: +m[2] };
+        if (document.activeElement !== $('th-on') && document.activeElement !== $('th-off')){ $('th-on').value = m[1]; $('th-off').value = m[2]; }
+        if (state.feedback && state.feedback.waitConfig) setFeedback('Thresholds saved on ESP32.', 'good');
+        if (state.sensors.soil) renderSoil(state.sensors.soil.v);
+        updateRefLines();
+        renderControls();
+      }
+      break;
+    }
+  }
+}
+
+function doLogout(){
+  const c = state.client; state.client = null;
+  if (c){ try { c.end(true); } catch (e) {} }
+  storageSet(sessionStorage, STORAGE_KEY, null);
+  state.mqttConnected = false; state.startTime = null; state.motionKnown = false; state.pump = null; state.mode = null;
+  $('cfg-pass').value = ''; $('cfg-status').textContent = '';
+  setConn('disconnected'); setDeviceOnline(false);
+  renderDevice(); renderMotion(); renderControls(); renderPump();
+  closeAcct();
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// PUMP & MODE (state shown only after the ESP32 confirms it)
+// ═════════════════════════════════════════════════════════════════════════════
+const canSend = () => state.mqttConnected && state.deviceOnline && state.client;
+function setFeedback(msg, cls, extra){ state.feedback = { msg, cls, until: Date.now() + 6000, ...(extra || {}) }; renderControls(); }
+
+function onPumpState(on){
+  state.pump = on;
+  if (state.pumpPending !== null){
+    clearTimeout(state.pumpAckTimer);
+    const ok = state.pumpPending === on;
+    state.pumpPending = null;
+    setFeedback(ok ? 'Pump ' + (on ? 'ON' : 'OFF') + ' — confirmed by ESP32.' : 'ESP32 kept the pump ' + (on ? 'ON' : 'OFF') + '.', ok ? 'good' : 'warn');
+  }
+  renderPump(); renderControls();
+}
+function togglePump(){
+  if (!canSend() || state.pumpPending !== null || state.mode === 'auto') return;
+  const target = !state.pump;
+  state.pumpPending = target;
+  state.client.publish(T.pumpCtl, target ? '1' : '0', { qos: 1 });
+  state.pumpAckTimer = setTimeout(() => {
+    if (state.pumpPending === target){
+      state.pumpPending = null;
+      setFeedback('No confirmation from ESP32 — pump state unchanged.', 'bad');
+      renderPump();
+    }
+  }, PUMP_ACK_TIMEOUT_MS);
+  renderPump(); renderControls();
+}
+function setMode(m){
+  if (!canSend() || state.mode === m) return;
+  state.client.publish(T.modeCtl, m, { qos: 1 });
+  setFeedback('Switching to ' + m + '…', '', { waitMode: m });
+}
+function saveThresholds(){
+  if (!canSend()) return;
+  const on = parseInt($('th-on').value, 10), off = parseInt($('th-off').value, 10);
+  if (!Number.isFinite(on) || !Number.isFinite(off) || on < 1 || off > 99 || on >= off - 4){
+    setFeedback('Thresholds must be 1–99 with OFF at least 5% above ON.', 'bad'); return;
+  }
+  state.client.publish(T.configCtl, on + ',' + off, { qos: 1 });
+  setFeedback('Sending thresholds…', '', { waitConfig: true });
+}
+function renderPump(){
+  const on = state.pump === true, pending = state.pumpPending;
+  const last = !state.deviceOnline && state.pump !== null ? 'Last: ' : '';   // offline → last known state
+  $('pump-icon').className = 'pump-icon' + (on ? ' on' : '');
+  setBadge($('pump-badge'),
+    pending !== null ? (pending ? 'Turning ON…' : 'Turning OFF…')
+      : state.pump === null ? 'Unknown' : last + (on ? 'Running' : 'Off'),
+    pending !== null ? 'warn' : on ? 'good' : '');
+  $('pump-btn-label').textContent = pending !== null ? 'Sending…' : on ? 'Turn OFF' : 'Turn ON';
+  $('pump-btn').className = 'pump-toggle' + (on ? ' on' : '');
+}
+function renderControls(){
+  const ok = canSend();
+  $('pump-desc').textContent = 'Auto: ON below ' + state.config.on + '% · OFF above ' + state.config.off + '% · manual ON auto-stops after 5 min';
+  $('mode-auto').setAttribute('aria-pressed', state.mode === 'auto' ? 'true' : 'false');
+  $('mode-manual').setAttribute('aria-pressed', state.mode === 'manual' ? 'true' : 'false');
+  $('mode-auto').disabled = $('mode-manual').disabled = !ok;
+  setBadge($('mode-badge'), state.mode ? (state.mode === 'auto' ? 'Auto mode' : 'Manual mode') : 'Mode unknown', state.mode === 'manual' ? 'warn' : state.mode === 'auto' ? 'good' : '');
+  $('pump-btn').disabled = !ok || state.pumpPending !== null || state.mode === 'auto';
+  $('th-save').disabled = !ok;
+
+  let msg, cls = '';
+  if (state.feedback && state.feedback.until > Date.now()){ msg = state.feedback.msg; cls = state.feedback.cls; }
+  else if (!state.mqttConnected) msg = 'Connect to MQTT to control the pump.';
+  else if (!state.deviceOnline){ msg = 'ESP32 offline — commands would not be received.'; cls = 'bad'; }
+  else if (state.pumpPending !== null) msg = 'Waiting for ESP32 to confirm…';
+  else if (state.mode === 'auto') msg = 'Auto mode controls the pump. Switch to Manual to override.';
+  else if (state.mode === null){ msg = 'Firmware is not reporting esp32/mode — update the ESP32 code.'; cls = 'warn'; }
+  else msg = 'Manual mode — you control the pump.';
+  const fb = $('pump-feedback');
+  fb.textContent = msg; fb.className = 'pump-feedback' + (cls ? ' ' + cls : '');
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// PANELS
+// ═════════════════════════════════════════════════════════════════════════════
+function openMenu(){
+  if (state.client && (state.mqttConnected || state.client.reconnecting)){
+    $('acct-username').textContent = state.mqttUser || '—';
+    $('acct-host').textContent = state.mqttHost || '—';
+    $('acct-events').textContent = state.sessionPIR;
+    $('acct-uptime').textContent = state.startTime ? fmtUptime(Math.floor((Date.now() - state.startTime) / 1000)) : '—';
+    $('acct-overlay').classList.add('open');
+  } else {
+    $('login-overlay').classList.add('open');
+    setTimeout(() => ($('cfg-user').value ? $('cfg-pass') : $('cfg-user')).focus(), 250);
+  }
+}
+function closeLogin(){ $('login-overlay').classList.remove('open'); }
+function closeAcct(){ $('acct-overlay').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeLogin(); closeAcct(); closePirModal(); } });
+
+// ═════════════════════════════════════════════════════════════════════════════
+// TICKERS
+// ═════════════════════════════════════════════════════════════════════════════
+setInterval(() => {
+  // Heartbeat: no live message for HEARTBEAT_TIMEOUT_MS → offline (covers missing LWT)
+  if (state.deviceOnline && Date.now() - state.lastDeviceSeen > HEARTBEAT_TIMEOUT_MS) setDeviceOnline(false);
+  renderAges(); renderDevice(); renderControls();
+  $('alert-time').textContent = state.lastMotionAt ? 'last ' + ago(state.lastMotionAt) : '';
+}, 1000);
+setInterval(() => { renderMotion(); }, 15000);
+setInterval(() => { loadLatestReading(); }, 30000);
+setInterval(() => { if (state.history.date === todayKey()) loadHistoryDay(true); }, 60000);
+setInterval(() => { loadHistoryDates(); loadPirSummary(); }, 5 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden){ loadLatestReading(); loadPirSummary(); if (state.history.date === todayKey()) loadHistoryDay(true); } });
+
+// ═════════════════════════════════════════════════════════════════════════════
+// BOOT
+// ═════════════════════════════════════════════════════════════════════════════
+window.addEventListener('load', async () => {
+  $('cfg-host').value = DEFAULT_HOST;
+  $('cfg-port').value = DEFAULT_PORT;
+  state.alerts = storageGet(localStorage, ALERTS_KEY) === '1' && 'Notification' in window && Notification.permission === 'granted';
+  renderAlertsBtn(); setConn('disconnected'); renderDevice(); renderMotion(); renderPump(); renderControls(); clearCharts();
+
+  const raw = storageGet(sessionStorage, STORAGE_KEY);
+  if (raw){
+    try {
+      const cfg = JSON.parse(raw);
+      $('cfg-host').value = cfg.host || DEFAULT_HOST;
+      $('cfg-port').value = cfg.port || DEFAULT_PORT;
+      $('cfg-user').value = cfg.user || '';
+      $('cfg-pass').value = cfg.pass || '';
+      $('cfg-remember').checked = true;
+      if (cfg.user && cfg.pass) doConnect(true);
+    } catch (e) {}
+  }
+  await Promise.all([loadLatestReading(), loadHistoryDates(), loadPirSummary()]);
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+});
 </script>
 </body>
 </html>
